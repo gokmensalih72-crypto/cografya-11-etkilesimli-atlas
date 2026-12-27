@@ -1,0 +1,11 @@
+{
+  "name": "cografya-11-etkilesimli-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "11. Sınıf Coğrafya (MEB Türkiye Yüzyılı Maarif Modeli) Etkileşimli Ders, Harita, Etkinlik ve Yazdırılabilir Tarama Testi Uygulaması — Habibullah Üstün Kız AİHL | Salih Gökmen",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
