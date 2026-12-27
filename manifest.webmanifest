@@ -1,0 +1,33 @@
+{
+  "name": "11. Sınıf Coğrafya Atlası — Habibullah Üstün Kız AİHL",
+  "short_name": "Coğrafya 11",
+  "description": "MEB Türkiye Yüzyılı Maarif Modeli 11. Sınıf Coğrafya etkileşimli konu anlatımı, harita/CBS laboratuvarları ve yazdırılabilir A4 tarama testleri. Öğretmen: Salih Gökmen.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a3f51",
+  "theme_color": "#0d6977",
+  "lang": "tr",
+  "categories": ["education", "reference"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 const BLOCKED_PREFIXES = ['/.git', '/server.js', '/package.json', '/.gitignore', '/.gcloudignore'];

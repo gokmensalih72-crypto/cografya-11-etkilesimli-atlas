@@ -8,7 +8,15 @@
     name="description"
     content="MEB Türkiye Yüzyılı Maarif Modeli 11. Sınıf Coğrafya ders kitabının 7 ünitesi, 19 öğrenme çıktısı, etkileşimli harita/CBS laboratuvarları, etkinlikler ve yazdırılabilir A4 tarama testleri. Habibullah Üstün Kız AİHL — Öğretmen: Salih Gökmen."
   />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d6977'/%3E%3Cpath d='M12 32h40M32 12v40M18 20c8 5 20 5 28 0M18 44c8-5 20-5 28 0' stroke='%23f9f7f2' stroke-width='2.6' fill='none'/%3E%3Ccircle cx='32' cy='32' r='19' stroke='%23d4943a' stroke-width='2.2' fill='none'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0d6977" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Coğrafya 11" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -21,11 +29,7 @@
         </button>
         <button id="btn-home" class="brand" type="button" title="Ana Sayfa">
           <span class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="32" height="32">
-              <circle cx="18" cy="18" r="16.5" fill="var(--teal)" />
-              <circle cx="18" cy="18" r="11" fill="none" stroke="var(--ochre-light)" stroke-width="1.4" />
-              <path d="M5 18h26M18 5v26M9 11.5c5 3 13 3 18 0M9 24.5c5-3 13-3 18 0" fill="none" stroke="#f9f7f2" stroke-width="1.4" />
-            </svg>
+            <img src="./icons/desktop-icon-256.png" alt="11. Sınıf Coğrafya Atlası İkonu" width="36" height="36" style="border-radius:8px" />
           </span>
           <span class="brand-text">
             <strong>11. Sınıf Coğrafya Atlası</strong>
@@ -125,6 +129,9 @@
             </div>
             <small id="sidebar-progress-meta">0 / 19 öğrenme çıktısı tamamlandı</small>
           </div>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-install-pwa" style="width:100%">
+            <span data-icon="monitor"></span> Masaüstüne / Telefona Kur
+          </button>
           <div class="school-stamp">
             <strong>Habibullah Üstün Kız AİHL</strong>
             <span>Ders Öğretmeni: Salih Gökmen</span>

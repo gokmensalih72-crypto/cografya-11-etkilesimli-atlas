@@ -37,15 +37,21 @@
 
 ## Kullanım Yöntemleri
 
-### 1. MEB Pardus Akıllı Tahta (ETAP) veya USB Bellek (İnternetsiz / Kurulumsuz)
+### 1. MEB Pardus Akıllı Tahta (ETAP) veya USB Bellek (İnternetsiz / Masaüstü İkonlu)
 1. Bu depoyu **Code → Download ZIP** ile indirin ve klasöre çıkarın (veya USB belleğe kopyalayın).
-2. Klasör içindeki **`index.html`** dosyasına çift tıklayıp Chromium veya Firefox ile açın.
-3. Üst menüden **Tahta Modu** ve **Tam Ekran** düğmelerine tıklayın. İnternet bağlantısı gerektirmez.
+2. Masaüstünde özel Coğrafya ikonu oluşturmak için klasördeki **`pardus-masaustu-ikonu-kur.sh`** dosyasını çalıştırın (`bash pardus-masaustu-ikonu-kur.sh`).
+3. Masaüstünde oluşan **"11. Sınıf Coğrafya Atlası"** ikonuna çift tıklayın; üst menüden **Tahta Modu** ve **Tam Ekran** düğmelerini açın. İnternet bağlantısı gerektirmez.
 
-### 2. Cep Telefonu ve Bilgisayar (GitHub Pages / Web)
-GitHub deposunda **Settings → Pages → Source: Deploy from a branch (`main` / root)** aktif edildiğinde öğrenciler ve öğretmenler telefon/bilgisayardan doğrudan tek bağlantıyla erişebilir.
+### 2. Windows Bilgisayar (Masaüstü İkonu)
+- **Çevrimdışı ZIP ile:** Klasördeki **`windows-masaustu-ikonu-kur.bat`** dosyasına çift tıklayın; masaüstünüzde özel `.ico` Coğrafya ikonlu kısayol otomatik oluşturulur.
+- **Web üzerinden (Chrome / Edge):** Canlı bağlantıyı açın ve adres çubuğundaki **"Yükle"** simgesine (veya sol alttaki **"Masaüstüne / Telefona Kur"** düğmesine) tıklayın.
 
-### 3. Yerel Sunucu (Node.js)
+### 3. Cep Telefonu (Android & iPhone Ana Ekran İkonu — Çevrimdışı PWA)
+- **Android (Chrome):** Canlı bağlantıyı açın → sağ üst menü (`⋮`) → **"Ana ekrana ekle / Uygulamayı yükle"** seçin.
+- **iPhone / iPad (Safari):** Canlı bağlantıyı açın → alt **Paylaş** simgesi → **"Ana Ekrana Ekle"** seçin.
+- Uygulama, özel Anadolu & pusula coğrafya ikonuyla telefonunuzun ana ekranına tam ekran uygulama olarak eklenir ve çevrimdışı çalışır.
+
+### 4. Yerel Sunucu (Node.js)
 ```bash
 npm start
 # http://localhost:8080 adresinde açılır

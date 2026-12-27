@@ -937,6 +937,36 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    // PWA Service Worker & Native Install Prompt (Mobile & Desktop)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    const installBtn = document.getElementById('btn-install-pwa');
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice.catch(() => {});
+          deferredPrompt = null;
+          return;
+        }
+        alert(
+          'Masaüstü / Ana Ekran İkonu Kurulumu:\n\n' +
+          '• Android (Chrome): Sağ üst menü (⋮) → "Ana ekrana ekle / Uygulamayı yükle"\n' +
+          '• iPhone / iPad (Safari): Alt Paylaş simgesi → "Ana Ekrana Ekle"\n' +
+          '• Bilgisayar (Chrome / Edge): Adres çubuğundaki "Yükle" simgesi veya klasördeki windows-masaustu-ikonu-kur.bat\n' +
+          '• MEB Pardus Akıllı Tahta: Klasördeki pardus-masaustu-ikonu-kur.sh dosyasını çalıştırın.'
+        );
+      });
+    }
+
     renderAll();
   }
 
