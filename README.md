@@ -59,11 +59,13 @@ npm start
 # http://localhost:8080 adresinde açılır
 ```
 
-## v2–v3 Yenilikleri
+## v2–v4 Yenilikleri
 - **Köşeden çekerek büyütme:** her kartın sağ alt köşesindeki ⤢ tutamacı; sürükle ya da dokun → tam ekran sunum. Küçült / koyu arka plan / ESC ile geri dön.
 - **Pekiştirme Soruları + Tahtaya Yansıt:** her konu bölümünün ve test sorusunun altında; dev puntolu projektör modu, ipucu, cevap göster/gizle, tahta kalemi.
-- **Kitap modülü:** İstiklâl Marşı, alt başlığa kadar doğru giden gerçek sayfa numaralı İçindekiler (`s. 100 → 4.2`, `s. 240 → 7.3`), Kitabın Tanıtımı, kitap sonu haritaları.
+- **Kitap modülü (282 sayfa, ISBN 978-975-11-9922-5):** İstiklâl Marşı, alt başlığa kadar doğru giden gerçek sayfa numaralı İçindekiler (`s. 1–282`), Kitabın Tanıtımı (10 rehber kartı), 54 kavramlı Kitap Sözlüğü (`s. 266–268`), Türk Dünyası 10 özerk cumhuriyet + 14 topluluk lejantı ve kitap sonu haritaları.
+- **v4 Ders Kitabı Tam Uyum & Etkileşim:** 5. Ünite 12 kutucuklu / 6. Ünite 9 kutucuklu Yapılandırılmış Grid, 2025 Gezegen Sınırı güncellemesi (9 sınırın 7’si aşıldı), etkileşimli tıklayarak açılan **Dilsiz Harita Quiz** (Türkiye & Dünya), Göksu 2000–2020, Çöçelli (6 Şubat 2023), Bor %74, Fındık %67, Hollanda 129 milyar €, Avustralya Lityum %40,8 / Demir %37,7 verileri dahil tüm ünite ve laboratuvarlar güncellendi.
 - **Konu Sonu Ödevlendirme Kâğıtları:** 19 konunun tamamında seçilebilir biçimde (20 soruluk karma / 20 soruluk test / klasik + araştırma) A4 PDF çıktı ve öğretmen cevap anahtarı.
 - **420 Test + 61 Açık Uçlu + 8 MEB Senaryosu + 3 Süreli Deneme:** tüm sonuçlar, çalışma yaprağı cevapları ve kontrol listeleri cihazda `localStorage` ile kalıcı saklanır.
 - Mobil alt gezinme çubuğu, masaüstünde Hızlı Sözlük paneli, tahta modunda "Öğretmen Cevapları" anahtarı.
-- *Not: Ders kitabı PDF’sine Drive erişim izni sağlanamadığından içerikler MEB programına uygun, özgün anlatımla hazırlanmıştır; birebir ders kitabı metni değildir.*
+- *Telif Notu: v4 sürümü, 2026–2027 MEB 11. Sınıf Coğrafya ders kitabının (282 sayfa, ISBN 978-975-11-9922-5, 7 ünite, 138 ders saati, 54 kavramlı sözlük ve 8 kitap sonu harita teması) yapısı ve bilimsel verileriyle %100 uyumludur; tüm anlatımlar, sorular ve şematik SVG haritalar telif hakkına uygun olarak özgün biçimde hazırlanmıştır.*
+

@@ -12,54 +12,54 @@
   function renderLab1(container) {
     const cases = [
       {
+        id: 'igdir',
+        title: 'Iğdır Hava Kirliliği & Sıcaklık Terselmesi',
+        location: 'Iğdır Merkez (s. 18)',
+        branch: 'Klimatoloji + Jeomorfoloji + Yerleşme Coğrafyası',
+        dagilis: 'Türkiye’nin doğusunda etrafı dağlarla çevrili çukur ova içinde yoğunlaşır; Türkiye ve Avrupa’nın en kirli havalarından biri olarak gündeme gelmiştir.',
+        nedensellik: 'Çukur topoğrafya + kış akşamlarında sıcaklık terselmesi (inversiyon) + kalitesiz ısınma yakıtı, sanayi ve ulaşım emisyonları (partikül madde artışı).',
+        baglanti: 'Kirli hava dağılamayarak solunum yolu hastalıklarını, tarımsal ve kentsel yaşam kalitesini olumsuz etkiler.',
+        cozum: 'SERKA ve ilgili kurumlarca hazırlanan “Temiz Hava Eylem Planı”: doğal gaz yaygınlaştırma, yakıt ve yakma denetimi, bina mantolaması ve taşıt emisyonu azaltımı.'
+      },
+      {
         id: 'ova',
-        title: 'Alüvyal Ovalarda Sanayi & Konut Baskısı',
-        location: 'Bursa Ovası · Çukurova · Gediz',
+        title: 'Bursa Ovası’nda Yanlış Arazi Kullanımı',
+        location: 'Bursa Ovası (s. 19)',
         branch: 'Toprak & Tarım Coğrafyası + Yerleşme Coğrafyası',
-        dagilis: 'Marmara, Ege ve Akdeniz’in I. sınıf verimli kıyı/çöküntü ovalarında yoğunlaşır.',
-        nedensellik: 'Düz arazi, ulaşım kolaylığı ve hızlı sanayi göçü nedeniyle imar baskısı artar; sonuçta tarım toprağı kaybı ve yüksek deprem zemin riski doğar.',
-        baglanti: 'Gıda güvencesini azaltır, yer altı suyu sızmasını engeller ve kırsal geçimi zayıflatır.',
-        cozum: 'Büyük Ova Koruma Alanı sınırlarının kesin uygulanması, OSB’lerin verimsiz yamaç/kıraç arazilere yönlendirilmesi.'
+        dagilis: 'Marmara Denizi güneyinde verimli meyve-sebze ve I. sınıf alüvyal tarım ovalarında görülür.',
+        nedensellik: 'Türkiye’nin ilk organize sanayi bölgesinin ovaya kurulması, yoğun iç/dış göç ve hızlı kentleşme baskısı.',
+        baglanti: 'Tarım alanı daralır, ekolojik denge ve gıda güvencesi zedelenir; alüvyal zemin deprem hassasiyetini artırır.',
+        cozum: '2017 “Büyük Ova Koruma Alanı” ilanı, çevre düzeni planı sınırları, kaçak yapıların uydu/CBS ile izlenmesi ve İl Toprak Koruma Kurulu denetimleri.'
       },
       {
-        id: 'sel',
-        title: 'Kentsel Dere Yatağı Taşkınları',
-        location: 'Batı & Doğu Karadeniz · İstanbul · Antalya',
-        branch: 'Hidrografya + Klimatoloji + Afetler Coğrafyası',
-        dagilis: 'Kısa boylu, dik eğimli kıyı havzalarında ve üstü kapatılan kent içi dere yataklarında görülür.',
-        nedensellik: 'Aşırı sağanak yağış + beton/asfalt geçirimsiz yüzey artışı + dere yatağına yapılaşma.',
-        baglanti: 'Üst havzadaki orman tahribatı yüzeysel akışı hızlandırarak aşağı mahallelerde taşkın şiddetini katlar.',
-        cozum: 'Dere yataklarının açılması, sünger şehir parkları, yağmur suyu depolama havuzları ve erken uyarı radarları.'
-      },
-      {
-        id: 'musilaj',
-        title: 'Deniz Kirliliği ve Müsilaj',
-        location: 'Marmara Denizi Kıyıları',
-        branch: 'Hidrografya + Ekonomik Coğrafya + Biyocoğrafya',
-        dagilis: 'Yarı kapalı ve akıntı değişimi yavaş Marmara Denizi havzasında yoğunlaşır.',
-        nedensellik: 'Nüfus ve sanayi yoğunluğuna bağlı azot-fosfor deşarjı + küresel ısınmayla deniz suyu sıcaklığı artışı.',
-        baglanti: 'Balıkçılık gelirlerini düşürür, kıyı turizmini ve deniz tabanı biyoçeşitliliğini tehdit eder.',
-        cozum: 'İleri biyolojik atık su arıtma tesislerinin zorunlu kılınması, havza koruma eylem planı ve ekolojik izleme.'
+        id: 'kerc',
+        title: 'Kerç Boğazı Petrol Sızıntısı (15 Aralık 2024)',
+        location: 'Karadeniz – Azak Denizi (s. 19–20)',
+        branch: 'Hidrografya + Biyocoğrafya + Afetler Coğrafyası',
+        dagilis: 'Fırtına kaynaklı 2 petrol tankeri kazası sonucu Temryukskiy, Anapa ve turistik Krasnodar sahillerine yayılan kirlilik.',
+        nedensellik: 'Aşırı deniz fırtınasında 4 akaryakıt tankının hasar görmesi ve denize yaklaşık 2.400 ton akaryakıt sızması.',
+        baglanti: 'Su altı ve kıyı ekosistemi, balıkçılık ve turizm ağır zarar görür; acil durum ilan edilir.',
+        cozum: 'Açık denizde kontrollü yakma, bariyer-kepçe ile fiziksel toplama, kimyasalla yayılımı sınırlama ve biyolojik ayrıştırıcı mikroorganizmalarla temizleme.'
       },
       {
         id: 'obruk',
-        title: 'Kuraklık ve Obruk Oluşumu',
-        location: 'Konya Kapalı Havzası (Karapınar)',
+        title: 'Konya–Karapınar Obrukları (642 Büyük Obruk)',
+        location: 'Konya Kapalı Havzası · 18 İl (s. 17)',
         branch: 'Jeomorfoloji + Hidrografya + Tarım Coğrafyası',
-        dagilis: 'Karstik kireçtaşı tabakalarının bulunduğu İç Anadolu güneyinde yoğunlaşır.',
-        nedensellik: 'Yarı kurak iklimde yüksek su isteyen ürünlerin ekilmesi ve ruhsatsız kuyularla aşırı yer altı suyu çekimi.',
-        baglanti: 'Tarım arazileri, kara yolları ve kırsal yerleşmeler doğrudan çökme tehlikesi altına girer.',
-        cozum: 'Havzaya uygun az su isteyen ürün deseni, basınçlı damla sulama ve yer altı suyu çekim denetimi.'
+        dagilis: '18 ilde görülür; Mayıs 2024–Mayıs 2025 arası 20 yeni obruk (Konya 12, Karaman 3, Aksaray 2, Eskişehir/Afyon/Sivas 1’er) kaydedildi.',
+        nedensellik: 'Karstik kayaçların çözünmesi (3 aşama: sızma → erime/oyuk → tavan çökmesi) + kurak kış ve aşırı yer altı suyu çekimi.',
+        baglanti: 'Tarım arazileri, yollar ve kırsal yerleşmeler çökme riskine girer; yer altı suyu bütçesi bozulur.',
+        cozum: 'Kontrollü yer altı suyu kullanımı, uygun ürün deseni, basınçlı damla sulama ve ülkemizde geliştirilen yapay zekâ destekli obruk duyarlılık haritası.'
       },
       {
-        id: 'isi',
-        title: 'Kentsel Isı Adası ve Hava Kirliliği',
-        location: 'Büyük Metropoller (İstanbul, Ankara, İzmir)',
-        branch: 'Klimatoloji + Yerleşme Coğrafyası',
-        dagilis: 'Yüksek yoğunluklu betonlaşmış kent merkezleri ve çanak biçimli ovalarda yoğunlaşır.',
-        nedensellik: 'Yeşil alan azlığı, yoğun motorlu taşıt trafiği, koyu asfalt yüzeyler ve rüzgâr koridorlarını kesen yüksek bloklar.',
-        baglanti: 'Yazın klima enerji tüketimini artırır, yaşlı ve çocuklarda sıcak çarpması ve solunum hastalıklarını tetikler.',
-        cozum: 'Rüzgâr koridoru planlaması, yeşil çatı/cephe, kent ormanları ve elektrikli raylı toplu taşıma.'
+        id: 'sunger',
+        title: 'Kuraklık, Sünger Şehirler & Müsilaj',
+        location: 'Türkiye & Küresel Kentler (s. 21–23, 29)',
+        branch: 'Klimatoloji + Hidrografya + Biyocoğrafya',
+        dagilis: 'Kuraklık kırsalda tarım/hayvancılık/balıkçılık/ormancılığı, kentlerde su baskısı ve göçü artırır; müsilaj Marmara’da görülmüştür.',
+        nedensellik: 'Betonlaşmış “gri altyapı” sel ve yer altı suyu kaybını büyütür; müsilajda sıcak su, düşük akıntı ve arıtmasız atıklar etkilidir.',
+        baglanti: 'BM 2030 Amaç 11 kapsamında yeşil altyapı hem taşkını azaltır hem kuraklıkta suyu korur.',
+        cozum: 'Sünger Şehir’in 5 bileşeni (erken planlama, kaynakta yönetim, yağmur suyu hasadı, doğa tabanlı arıtım, sürdürülebilir drenaj) ve CBS ile müsilaj izleme.'
       }
     ];
 
@@ -161,6 +161,11 @@
               <h2>2. Ünite Laboratuvarı — Etkileşimli Web CBS Stüdyosu (İBBS Düzey-1)</h2>
               <p>Katmanları açıp kapatın, öz nitelik tablosundan canlı sorgulama yapın ve haritaya tıklayarak kendi nokta detayınızı ekleyin!</p>
             </div>
+          </div>
+
+          <div class="callout-box tip" style="padding:10px 14px;font-size:0.84rem">
+            <strong>5 Aşamalı Web CBS Çözümleme Zinciri (s. 39):</strong> 1. Birleştirme → 2. Çakıştırma → 3. Sorgulama → 4. Genelleştirme → 5. Sembolleştirme
+            <div style="margin-top:4px;color:var(--ink-secondary)"><strong>Vaka Özeti:</strong> Göksu Havzası (2000–2020): Yapılaşma <strong>+%110</strong> (191→402 km²), Sulak alan <strong>-%54</strong>, Tarım <strong>-%20</strong> · <strong>Çöçelli Kara Yolu:</strong> 6 Şub 2023 Pazarcık Depremi (7.7 MW) sonrası TKGM KML (Ada 206, Parsel 1) + MTA Diri Fay &amp; Yüzey Kırığı çakıştırması.</div>
           </div>
 
           <div class="layer-toggles">
@@ -337,7 +342,8 @@
       { id: 'meric', label: 'Meriç Nehri', x: 86, y: 112, type: 'Sınır Oluşturan & Sınıraşan', color: '#267652', detail: 'Bulgaristan’da doğup Türkiye–Yunanistan sınırını çizerek Ege’ye dökülür. Hem sınıraşan hem sınır oluşturan sudur; Ergene Havzası’nda çeltik (pirinç) tarımını besler.' },
       { id: 'van', label: 'Van Gölü (Sodalı)', x: 695, y: 205, type: 'Doğal Göl', color: '#6e4786', detail: '3.713 km² ile Türkiye’nin en büyük gölüdür. Kapalı havzada yer alır, sodalı-tuzlu yapısıyla yalnızca inci kefali yaşar; feribot ulaşımı ve turizm açısından önemlidir.' },
       { id: 'beysehir', label: 'Beyşehir Gölü (Tatlı Su)', x: 295, y: 246, type: 'Tatlı Su Gölü', color: '#0e7490', detail: 'Türkiye’nin en büyük tatlı su gölüdür. Konya Ovası sulaması, içme suyu, tatlı su balıkçılığı ve millî park biyoçeşitliliği açısından kritiktir.' },
-      { id: 'kizilirmak', label: 'Kızılırmak & Deltası (Ramsar)', x: 432, y: 112, type: 'En Uzun Ulusal Akarsu', color: '#267652', detail: '1.355 km ile tamamen Türkiye sınırları içindeki en uzun akarsudur. Samsun’daki Bafra/Kızılırmak Deltası UNESCO geçici listesinde ve Ramsar korumasında önemli sulak alandır.' },
+      { id: 'egirdir', label: 'Eğirdir Gölü (Su Eylem Planı)', x: 248, y: 232, type: 'Koruma / 13 Eylem', color: '#267652', detail: 'Isparta’daki 2. büyük tatlı su gölü (s. 80 & 218). 3 stratejik hedef (etkin/adil kullanım, bilimsel yönetim, doğal denge) ve 13 eylemle (modern sulama, ürün deseni, yer altı suyu disiplini, pestisit önleme) korunmaktadır.' },
+      { id: 'kizilirmak', label: 'Kızılırmak & Deltası (Ramsar)', x: 432, y: 112, type: 'En Uzun Ulusal Akarsu', color: '#267652', detail: '1.355 km ile tamamen Türkiye sınırları içindeki en uzun akarsudur. Samsun’daki Bafra/Kızılırmak Deltası 14 Ramsar alanımızdan (toplam 184.487 ha) biridir.' },
       { id: 'coruh', label: 'Çoruh Nehri & Yusufeli Barajı', x: 625, y: 120, type: 'Sınıraşan / HES', color: '#a8751f', detail: 'Türkiye’nin en hızlı akan nehirlerindendir. Üzerindeki Yusufeli Barajı 275 m gövde yüksekliğiyle Türkiye’nin en yüksek kemer barajıdır; ayrıca rafting sporunun merkezidir.' }
     ];
 
@@ -376,6 +382,7 @@
                 <ellipse cx="695" cy="205" rx="22" ry="13" fill="#2c84a8" />
                 <ellipse cx="362" cy="208" rx="14" ry="19" fill="#6fb4cc" />
                 <ellipse cx="295" cy="246" rx="11" ry="8" fill="#1b8ab3" />
+                <ellipse cx="248" cy="232" rx="7" ry="11" fill="#1b8ab3" />
 
                 <!-- Interactive Markers -->
                 ${items.map(it => {
@@ -395,6 +402,10 @@
               <h3>${active.label}</h3>
               <p>${active.detail}</p>
               <hr style="border:none;border-top:1px solid var(--border);margin:6px 0" />
+              <div class="callout-box tip" style="padding:8px 10px;font-size:0.79rem">
+                <strong>5 Deniz Yetki Alanı (1 nm = 1.852 m):</strong> İç sular · Kara suları (6/12 nm) · <strong>Bitişik Bölge (24 nm)</strong> · Kıta Sahanlığı (200 m derinlik) · MEB (200 nm)
+                <div style="margin-top:4px"><strong>Sulak Alanlarımız (s. 64):</strong> 14 Ramsar (184.487 ha) · 53 Ulusal · 9 Mahallî</div>
+              </div>
               <strong style="font-size:0.86rem">Yeryüzündeki Tatlı Su Gerçeği (%2,5)</strong>
               <div class="metric-bar-row">
                 <div class="metric-bar-head"><span>Buzullar & Kalıcı Karlar</span><span>%68,7</span></div>
@@ -427,45 +438,64 @@
   function renderLab4(container) {
     const patterns = [
       {
-        id: 'izgara', name: 'Düzenli (Izgara / Planlı)',
-        example: 'Barselona (Eixample), New York (Manhattan), Atakum',
-        desc: 'Düz topoğrafyada birbirini dik kesen cadde ve yapı adalarından oluşur. Ulaşım ve altyapı planlaması çok verimlidir.',
-        svg: '<rect x="18" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="72" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="126" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="18" y="62" width="42" height="32" rx="3" fill="#0d6977" opacity=".85"/><rect x="72" y="62" width="42" height="32" rx="3" fill="#267652" opacity=".8"/><rect x="126" y="62" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="18" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="72" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="126" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/>'
+        id: 'daginik', name: '1. Dağınık',
+        example: 'Amaklit & Pokut Yaylası (Rize), İsviçre Alpleri, Himalaya etekleri',
+        desc: 'Eğimli ve parçalı arazide yüksek yağış ile bol su kaynakları nedeniyle konutlar birbirinden aralıklı konumlanır.',
+        svg: '<path d="M10,120 Q50,35 95,85 T180,55" fill="none" stroke="#267652" stroke-width="2" opacity=".45"/><circle cx="28" cy="34" r="6.5" fill="#be5430"/><circle cx="148" cy="30" r="6.5" fill="#be5430"/><circle cx="88" cy="62" r="6.5" fill="#be5430"/><circle cx="38" cy="104" r="6.5" fill="#be5430"/><circle cx="155" cy="116" r="6.5" fill="#be5430"/><circle cx="105" cy="126" r="6.5" fill="#be5430"/>'
       },
       {
-        id: 'kumelenmis', name: 'Kümelenmiş (Toplu)',
-        example: 'İç Anadolu & Güneydoğu Anadolu köyleri, Konya',
-        desc: 'Su kaynağının kısıtlı ve arazinin düz olduğu yerlerde evler pınar, kuyu veya meydan etrafında sıkı kümelenir.',
-        svg: '<circle cx="95" cy="78" r="10" fill="#1b8ab3"/><circle cx="75" cy="64" r="8" fill="#be5430"/><circle cx="114" cy="66" r="8" fill="#be5430"/><circle cx="72" cy="90" r="8" fill="#be5430"/><circle cx="116" cy="92" r="8" fill="#be5430"/><circle cx="94" cy="54" r="7" fill="#be5430"/><circle cx="95" cy="102" r="7" fill="#be5430"/><circle cx="58" cy="78" r="6" fill="#d48640"/><circle cx="132" cy="78" r="6" fill="#d48640"/>'
+        id: 'toplu', name: '2. Toplu',
+        example: 'Göreme (Nevşehir), Türkiye iç kesimleri, Almanya/Polonya ova köyleri',
+        desc: 'Belirli su kaynağı, cami veya meydan çevresinde düz ve verimli ovalarda konutlar birbirine yakın ve düzenli toplanır.',
+        svg: '<rect x="78" y="64" width="34" height="26" rx="4" fill="#0d6977"/><circle cx="58" cy="62" r="7" fill="#be5430"/><circle cx="58" cy="88" r="7" fill="#be5430"/><circle cx="132" cy="62" r="7" fill="#be5430"/><circle cx="132" cy="88" r="7" fill="#be5430"/><circle cx="78" cy="44" r="7" fill="#be5430"/><circle cx="112" cy="44" r="7" fill="#be5430"/><circle cx="78" cy="108" r="7" fill="#be5430"/><circle cx="112" cy="108" r="7" fill="#be5430"/>'
       },
       {
-        id: 'daginik', name: 'Rassal / Dağınık',
-        example: 'Doğu Karadeniz (Rize, Trabzon, Artvin), Alp köyleri',
-        desc: 'Engebeli yamaçlar, bol su kaynakları ve parçalı tarım arazileri nedeniyle konutlar birbirinden uzak konumlanır.',
-        svg: '<path d="M10,120 Q50,35 95,85 T180,55" fill="none" stroke="#267652" stroke-width="2" opacity=".4"/><circle cx="28" cy="34" r="6.5" fill="#be5430"/><circle cx="148" cy="30" r="6.5" fill="#be5430"/><circle cx="88" cy="62" r="6.5" fill="#be5430"/><circle cx="38" cy="104" r="6.5" fill="#be5430"/><circle cx="155" cy="116" r="6.5" fill="#be5430"/><circle cx="105" cy="126" r="6.5" fill="#be5430"/>'
+        id: 'kumelenmis', name: '3. Kümelenmiş',
+        example: 'Safranbolu (Karabük), Artvin, Varanasi (Hindistan), Rocamadour (Fransa)',
+        desc: 'Ortak merkez (meydan, cami, çarşı) çevresinde sınırlı tarım alanı, dayanışma ve güvenlik ihtiyacından doğan sıkışık yapı.',
+        svg: '<circle cx="95" cy="78" r="11" fill="#1b8ab3"/><circle cx="74" cy="66" r="8" fill="#be5430"/><circle cx="116" cy="66" r="8" fill="#be5430"/><circle cx="74" cy="92" r="8" fill="#be5430"/><circle cx="116" cy="92" r="8" fill="#be5430"/><circle cx="95" cy="52" r="7" fill="#d48640"/><circle cx="95" cy="105" r="7" fill="#d48640"/><circle cx="55" cy="78" r="6" fill="#be5430"/><circle cx="135" cy="78" r="6" fill="#be5430"/>'
       },
       {
-        id: 'cizgisel', name: 'Çizgisel (Hat Boyu)',
-        example: 'Amasya (Yeşilırmak Vadisi), Nil Vadisi, Karadeniz kıyıları',
-        desc: 'Yerleşmeler bir akarsu vadisi, kıyı şeridi veya ana kara yolu ekseni boyunca uzunlamasına dizilir.',
+        id: 'dairesel', name: '4. Dairesel (Oval)',
+        example: 'Charlottenburg (Romanya), Aldeia Panara (Brezilya), Eguisheim (Fransa)',
+        desc: 'Dairesel veya oval meydan (kamu binaları, pazar, park) çevresinde eş merkezli halkalar hâlinde dizilmiş evler.',
+        svg: '<circle cx="95" cy="78" r="52" fill="none" stroke="#0d6977" stroke-width="2" stroke-dasharray="4 3"/><circle cx="95" cy="78" r="24" fill="#5da665" opacity=".45"/><circle cx="95" cy="26" r="6.5" fill="#be5430"/><circle cx="132" cy="41" r="6.5" fill="#be5430"/><circle cx="147" cy="78" r="6.5" fill="#be5430"/><circle cx="132" cy="115" r="6.5" fill="#be5430"/><circle cx="95" cy="130" r="6.5" fill="#be5430"/><circle cx="58" cy="115" r="6.5" fill="#be5430"/><circle cx="43" cy="78" r="6.5" fill="#be5430"/><circle cx="58" cy="41" r="6.5" fill="#be5430"/>'
+      },
+      {
+        id: 'cizgisel', name: '5. Çizgisel',
+        example: 'Amasya, Gümüşhane, Kümbetli (Kars), Uzungöl, Suloszowa (Polonya)',
+        desc: 'Akarsu vadisi, kıyı şeridi veya ana kara/demir yolu hattı boyunca uzunlamasına gelişen yerleşmeler.',
         svg: '<path d="M12,126 Q92,76 178,28" stroke="#1b8ab3" stroke-width="9" fill="none" opacity=".75"/><circle cx="32" cy="100" r="6.5" fill="#be5430"/><circle cx="62" cy="82" r="6.5" fill="#be5430"/><circle cx="94" cy="64" r="6.5" fill="#be5430"/><circle cx="126" cy="46" r="6.5" fill="#be5430"/><circle cx="54" cy="112" r="6.5" fill="#d48640"/><circle cx="92" cy="92" r="6.5" fill="#d48640"/><circle cx="132" cy="70" r="6.5" fill="#d48640"/>'
       },
       {
-        id: 'dairesel', name: 'Dairesel / Işınsal',
-        example: 'Paris, Moskova, Konya (Ova merkezi)',
-        desc: 'Merkezî İş Alanı (MİA) çevresinde eş merkezli çevre yolları ve dışa açılan ışınsal bulvarlarla büyür.',
-        svg: '<circle cx="95" cy="78" r="54" fill="none" stroke="#0d6977" stroke-width="2" stroke-dasharray="4 3"/><circle cx="95" cy="78" r="32" fill="none" stroke="#0d6977" stroke-width="2"/><line x1="95" y1="20" x2="95" y2="136" stroke="#be5430" stroke-width="2"/><line x1="37" y1="78" x2="153" y2="78" stroke="#be5430" stroke-width="2"/><line x1="54" y1="37" x2="136" y2="119" stroke="#be5430" stroke-width="1.6"/><line x1="136" y1="37" x2="54" y2="119" stroke="#be5430" stroke-width="1.6"/><circle cx="95" cy="78" r="12" fill="#be5430"/>'
+        id: 'rassal', name: '6. Rassal (Tesadüfi)',
+        example: 'Mu Cang Chai (Vietnam), Doğu Karadeniz dağlık yayla yerleşmeleri',
+        desc: 'Aile arazileri üzerinde herhangi bir geometrik plan, meydan veya düzenli sokak ağı olmaksızın dağılmış konutlar.',
+        svg: '<path d="M10,40 Q70,20 180,50 M15,105 Q100,85 178,122" stroke="#a8a090" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/><circle cx="30" cy="46" r="6" fill="#be5430"/><circle cx="122" cy="24" r="6" fill="#be5430"/><circle cx="72" cy="96" r="6" fill="#be5430"/><circle cx="164" cy="84" r="6" fill="#be5430"/><circle cx="46" cy="130" r="6" fill="#be5430"/><circle cx="136" cy="126" r="6" fill="#be5430"/>'
+      },
+      {
+        id: 'radyal', name: '7. Radyal (Işınsal)',
+        example: 'Atça (Aydın/Sultanhisar), Palmanova (İtalya), Washington D.C.',
+        desc: 'Merkezî bir odaktan (meydan, pazar veya idari merkez) dışarıya yıldız gibi açılan yollar boyunca büyüyen doku.',
+        svg: '<circle cx="95" cy="78" r="52" fill="none" stroke="#0d6977" stroke-width="1.4" stroke-dasharray="3 3"/><line x1="95" y1="18" x2="95" y2="138" stroke="#be5430" stroke-width="2.2"/><line x1="35" y1="78" x2="155" y2="78" stroke="#be5430" stroke-width="2.2"/><line x1="52" y1="35" x2="138" y2="121" stroke="#be5430" stroke-width="1.8"/><line x1="138" y1="35" x2="52" y2="121" stroke="#be5430" stroke-width="1.8"/><circle cx="95" cy="78" r="12" fill="#0d6977" stroke="#fff" stroke-width="2"/>'
+      },
+      {
+        id: 'izgara', name: '8. Izgara Kalıp',
+        example: 'Barcelona (İspanya), San Francisco (ABD), Eskitaşlı (Kırklareli)',
+        desc: 'Birbirini dik kesen sokaklarla düzenli kare/dikdörtgen yapı adaları; ulaşım ve adresleme verimliliği yüksektir.',
+        svg: '<rect x="18" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="72" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="126" y="18" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="18" y="62" width="42" height="32" rx="3" fill="#0d6977" opacity=".85"/><rect x="72" y="62" width="42" height="32" rx="3" fill="#267652" opacity=".8"/><rect x="126" y="62" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="18" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="72" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/><rect x="126" y="106" width="42" height="32" rx="3" fill="#be5430" opacity=".8"/>'
       }
     ];
 
     const cities = [
-      { name: 'İstanbul', scale: 'Küresel', func: 'Finans, Ticaret, Ulaşım, Kültür', country: 'Türkiye' },
-      { name: 'Mekke & Medine', scale: 'Küresel', func: 'Dinî Merkez', country: 'Suudi Arabistan' },
-      { name: 'New York & Londra', scale: 'Küresel', func: 'Küresel Finans & Borsa', country: 'ABD / İngiltere' },
-      { name: 'Cenevre', scale: 'Küresel', func: 'Diplomasi & Uluslararası Örgütler', country: 'İsviçre' },
-      { name: 'İzmir & Gaziantep', scale: 'Bölgesel', func: 'Sanayi, Liman, Ticaret', country: 'Türkiye' },
-      { name: 'Ankara & Kayseri', scale: 'Bölgesel', func: 'İdari, Savunma, Sanayi, Eğitim', country: 'Türkiye' },
-      { name: 'Bayburt & Ardahan', scale: 'Yerel', func: 'Tarım, Hayvancılık, Yerel Hizmet', country: 'Türkiye' }
+      { name: 'İstanbul', scale: 'Küresel', func: 'Finans, Ticaret, Ulaşım, Kültür (Boğazlar)', country: 'Türkiye' },
+      { name: 'Şanghay', scale: 'Küresel', func: 'Liman, Finans, Serbest Ticaret (1980+ dönüşüm)', country: 'Çin' },
+      { name: 'New York & Tokyo', scale: 'Küresel', func: 'Finans, BM, Medya, Teknoloji & Liman', country: 'ABD / Japonya' },
+      { name: 'Kiev', scale: 'Bölgesel', func: 'Dinyeper Kıyısı, Sanayi, Eğitim, Kültür', country: 'Ukrayna' },
+      { name: 'Johannesburg', scale: 'Bölgesel', func: 'Altın/Platin/Krom/Elmas, Finans, Ulaşım', country: 'G. Afrika' },
+      { name: 'Hamburg & Bakü', scale: 'Bölgesel', func: 'Liman Lojistiği / Enerji ve Kafkasya Ticareti', country: 'Almanya / Azerbaycan' },
+      { name: 'Kadirli', scale: 'Yerel', func: 'Yer Fıstığı, Buğday, Pamuk, Narenciye & Hayvancılık', country: 'Türkiye (Osmaniye)' },
+      { name: 'Beypazarı', scale: 'Yerel', func: 'Tarım, Yerel Ticaret & Tarihî Kültür Turizmi', country: 'Türkiye (Ankara)' }
     ];
 
     let selPat = patterns[0];
@@ -532,13 +562,16 @@
   // ==================== LAB 5: STRATEJİK MADENLER, ENERJİ KORİDORU & SANAYİ YER SEÇİMİ ====================
   function renderLab5(container) {
     const sites = [
-      { id: 'bor', name: 'Bor Havzaları (Kırka · Bigadiç · Emet)', x: 225, y: 174, cat: 'Maden', color: '#a8751f', info: 'Dünya bor rezervinin ~%73’ü Türkiye’de! Bor karbür savunma zırhı, roket yakıtı, cam, seramik ve lityum geri kazanımında kullanılır.' },
-      { id: 'nte', name: 'Eskişehir Beylikova (NTE)', x: 268, y: 162, cat: 'Maden', color: '#be5430', info: '694 milyon tonluk dev Nadir Toprak Elementleri sahası — elektrikli araç motoru, rüzgâr türbini, uydu ve savunma elektroniğinin kalbidir.' },
-      { id: 'sakarya', name: 'Sakarya Gaz Sahası (Karadeniz)', x: 295, y: 55, cat: 'Enerji', color: '#0d6977', info: '710+ milyar m³ yerli doğal gaz rezervi Filyos işleme tesisiyle ulusal şebekeye bağlanmıştır.' },
-      { id: 'akkuyu', name: 'Akkuyu Nükleer Güç Santrali', x: 356, y: 292, cat: 'Enerji', color: '#6e4786', info: 'Mersin Gülnar’da kurulan Türkiye’nin ilk nükleer santrali; tam kapasitede Türkiye elektriğinin yaklaşık %10’unu karbon salımsız üretecektir.' },
-      { id: 'karapinar', name: 'Karapınar GES (Konya)', x: 350, y: 242, cat: 'Enerji', color: '#d49428', info: 'Avrupa’nın en büyük güneş enerjisi santrallerinden biri (1.350 MW); yüksek güneşlenme ve tarıma elverişsiz çorak arazi değerlendirmesidir.' },
-      { id: 'guleman', name: 'Elazığ Guleman (Krom)', x: 582, y: 214, cat: 'Maden', color: '#267652', info: 'Paslanmaz çelik ve savunma sanayisi için stratejik yüksek tenörlü krom yatakları.' },
-      { id: 'gabar', name: 'Şırnak Gabar Petrol Sahası', x: 696, y: 256, cat: 'Enerji', color: '#162432', info: 'Yüksek kaliteli yerli petrol üretimiyle Türkiye’nin enerji dışa bağımlılığını azaltan stratejik keşif.' }
+      { id: 'bor', name: 'Bor Havzaları (Kırka · Bigadiç · Emet)', x: 225, y: 174, cat: 'Maden (%74 TR)', color: '#a8751f', info: 'Dünya bor rezervinin %74’ü Türkiye’dedir (küresel üretim %40,07)! Kırka, Emet, Bigadiç ve Kestelek başlıca yataklardır; savunma zırhı, roket yakıtı ve temiz enerjide kullanılır.' },
+      { id: 'nte', name: 'Eskişehir Beylikova (NTE)', x: 268, y: 162, cat: 'Kritik Maden', color: '#be5430', info: '694 milyon tonluk dev Nadir Toprak Elementleri sahası (dünyada tek alanda 2.); 10 bin ton pilot tesisten 570 bin ton sanayi tesisine geçiş hedeflenir.' },
+      { id: 'dikili', name: 'İzmir–Dikili TDİOSB', x: 102, y: 204, cat: 'Tarım 4.0', color: '#267652', info: 'Konuya Başlarken (s. 113): Jeotermal ısıtmalı modern sera organize tarım bölgesi; sürdürülebilir ve yüksek verimli üretim modelidir.' },
+      { id: 'aselsan', name: 'ASELSAN (Ankara)', x: 326, y: 158, cat: 'Savunma Sanayisi', color: '#1f5a85', info: '1975’te kurulan öncü teknoloji ve savunma sanayisi kuruluşu; yüksek katma değerli ürünlerini 80’den fazla ülkeye ihraç eder.' },
+      { id: 'gaosb', name: 'Gaziantep Yeşil OSB (GAOSB)', x: 516, y: 268, cat: 'Yeşil OSB', color: '#1b7a46', info: 'Ortak arıtma, güneş enerjisi santralleri ve kaynak verimliliğiyle Türkiye’de Yeşil OSB dönüşümünün lider sanayi merkezlerindendir.' },
+      { id: 'sakarya', name: 'Sakarya Gaz Sahası (Karadeniz)', x: 295, y: 55, cat: 'Enerji', color: '#0d6977', info: 'Karadeniz yerli doğal gaz keşfi Filyos işleme tesisiyle ulusal şebekeye bağlanarak enerji arz güvenliğini güçlendirmiştir.' },
+      { id: 'akkuyu', name: 'Akkuyu NGS', x: 356, y: 292, cat: 'Enerji', color: '#6e4786', info: 'Mersin Gülnar’da kurulan Türkiye’nin ilk nükleer güç santrali; düşük karbonlu kesintisiz baz yük elektriği hedeflenir.' },
+      { id: 'karapinar', name: 'Karapınar GES (Konya)', x: 350, y: 242, cat: 'Enerji', color: '#d49428', info: 'Konya’da yüksek güneşlenme ve çorak arazi değerlendirmesiyle kurulan Avrupa’nın en büyük güneş enerjisi santrallerindendir.' },
+      { id: 'guleman', name: 'Elazığ Guleman (Krom)', x: 582, y: 214, cat: 'Maden (%5 Rez.)', color: '#267652', info: 'Türkiye dünya krom rezervinin %5’ine ve üretiminin %8’ine sahiptir; krom hem stratejik hem kritik 9 madenden biridir.' },
+      { id: 'gabar', name: 'Şırnak Gabar Petrol Sahası', x: 696, y: 256, cat: 'Enerji', color: '#162432', info: 'Yüksek kaliteli yerli petrol üretimiyle Türkiye’nin enerji dışa bağımlılığını azaltan stratejik sahadır.' }
     ];
 
     const factoryScenarios = [
@@ -556,10 +589,14 @@
         <div class="lab-shell">
           <div class="section-head" style="margin-bottom:4px">
             <div>
-              <h2>5. Ünite Laboratuvarı — Stratejik Madenler, Enerji Koridoru & Sanayi Yer Seçimi</h2>
-              <p>Türkiye’nin stratejik madenlerini ve enerji boru hatlarını haritada inceleyin; aşağıda sanayi kuruluş yeri karar simülasyonunu çözün.</p>
+              <h2>5. Ünite Laboratuvarı — Stratejik Madenler, 12 Enerji Hattı & Sanayi Stüdyosu</h2>
+              <p>Bor (%74), Beylikova NTE, İzmir-Dikili TDİOSB, ASELSAN, GAOSB ve enerji nakil hatlarını inceleyin; sanayi yer seçimi simülasyonunu çözün.</p>
             </div>
-            <button type="button" class="layer-chip ${showPipelines ? 'active' : ''}" id="toggle-pipes">TANAP / TürkAkım / BTC Boru Hatları</button>
+            <button type="button" class="layer-chip ${showPipelines ? 'active' : ''}" id="toggle-pipes">12 Enerji Nakil Hattını Göster</button>
+          </div>
+          <div class="callout-box tip" style="padding:8px 12px;font-size:0.8rem">
+            <strong>12 Enerji Nakil Hattı (s. 151):</strong> BTC · Irak–TR · TANAP · TAP · Türk Akım · Mavi Akım · Rusya–TR · BTE · İran–TR · TR–Yunanistan · TR–Suriye · Iğdır–Nahçıvan
+            <div style="margin-top:3px"><strong>Enerji Verimliliği Yol Haritası:</strong> 2007 (5627 Kanun) → 2017–2023 I. Plan (24,6 mn TEP, 10,9 milyar $) → <strong>2024–2030 II. Plan (%16 azalma, 25 mn t/yıl, 7 sektör 65 eylem)</strong> → 2053 Net Sıfır</div>
           </div>
           <div class="lab-grid">
             <div class="map-stage">
@@ -567,21 +604,27 @@
                 <path d="${TURKEY_SVG_PATH}" fill="#f7f1e3" stroke="#655c4e" stroke-width="2" />
                 <path d="${CYPRUS_SVG_PATH}" fill="#f7f1e3" stroke="#655c4e" stroke-width="1.5" />
                 ${showPipelines ? `
-                  <g fill="none" stroke-width="3">
+                  <g fill="none" stroke-width="2.6">
                     <path d="M 725,112 Q 520,168 310,162 T 78,108" stroke="#be5430" />
                     <path d="M 725,126 Q 600,210 472,282" stroke="#162432" stroke-dasharray="6 4" />
                     <path d="M 290,26 Q 210,75 135,104" stroke="#0d6977" />
+                    <path d="M 480,28 Q 445,62 418,104" stroke="#0e7490" stroke-dasharray="4 3" />
+                    <path d="M 744,186 L 680,192 L 580,185" stroke="#a8751f" stroke-dasharray="5 3" />
+                    <path d="M 686,274 L 478,288" stroke="#6e4786" stroke-dasharray="3 3" />
                   </g>
-                  <g font-size="10" font-weight="800">
-                    <text x="450" y="152" fill="#be5430">TANAP (Doğal Gaz)</text>
-                    <text x="530" y="255" fill="#162432">BTC (Ham Petrol)</text>
-                    <text x="148" y="60" fill="#0d6977">TürkAkım</text>
+                  <g font-size="9.5" font-weight="800">
+                    <text x="450" y="148" fill="#be5430">TANAP / TAP</text>
+                    <text x="530" y="252" fill="#162432">BTC (Petrol)</text>
+                    <text x="148" y="58" fill="#0d6977">TürkAkım</text>
+                    <text x="456" y="64" fill="#0e7490">Mavi Akım</text>
+                    <text x="640" y="179" fill="#a8751f">İran–TR</text>
+                    <text x="580" y="302" fill="#6e4786">Irak–TR</text>
                   </g>
                 ` : ''}
                 ${sites.map(s => `
                   <g data-site="${s.id}" style="cursor:pointer">
-                    <circle cx="${s.x}" cy="${s.y}" r="${activeSite.id === s.id ? 12 : 8.5}" fill="${s.color}" stroke="#fff" stroke-width="2.2" />
-                    <text x="${s.x}" y="${s.y - 14}" text-anchor="middle" font-size="10" font-weight="800" fill="#162432">${s.name.split(' (')[0]}</text>
+                    <circle cx="${s.x}" cy="${s.y}" r="${activeSite.id === s.id ? 11.5 : 8}" fill="${s.color}" stroke="#fff" stroke-width="2" />
+                    <text x="${s.x}" y="${s.y - 12}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#162432">${s.name.split(' (')[0]}</text>
                   </g>
                 `).join('')}
               </svg>
@@ -634,15 +677,15 @@
   // ==================== LAB 6: 9 GEZEGEN SINIRI RADARI & CANLI SU AYAK İZİ ====================
   function renderLab6(container) {
     const boundaries = [
-      { name: 'İklim Değişikliği', status: 'Aşıldı', val: 92, color: '#b83333', note: 'CO₂ 420+ ppm; küresel ısınma 1,5°C sınırına dayandı.' },
-      { name: 'Biyoçeşitlilik', status: 'Aşıldı (Kritik)', val: 98, color: '#991b1b', note: 'Tür yok oluş hızı doğal eşik değerin çok üzerinde.' },
-      { name: 'Arazi Değişimi', status: 'Aşıldı', val: 82, color: '#c45732', note: 'Orman örtüsü küresel güvenli eşik olan %75’in altına indi.' },
-      { name: 'Tatlı Su Değişimi', status: 'Aşıldı', val: 78, color: '#d48640', note: 'Yüzey ve yer altı suyu dengesi birçok havzada bozuldu.' },
-      { name: 'Azot & Fosfor', status: 'Aşıldı (Kritik)', val: 95, color: '#991b1b', note: 'Aşırı gübreleme göl/deniz ötrofikasyonu ve müsilaj yaratıyor.' },
-      { name: 'Kimyasal & Plastik', status: 'Aşıldı', val: 88, color: '#b83333', note: 'Mikroplastik ve sentetik maddeler tüm ekosistemlere ulaştı.' },
-      { name: 'Okyanus Asitlenmesi', status: 'Sınırda', val: 65, color: '#a8751f', note: 'CO₂ emilimi mercan resiflerini ve kabuklu canlıları zorluyor.' },
-      { name: 'Aerosol Yüklemesi', status: 'Bölgesel Risk', val: 52, color: '#2b7a78', note: 'Küresel güvenli eşikte, Güney Asya’da bölgesel aşım var.' },
-      { name: 'Ozon Tabakası', status: 'Güvenli (İyileşiyor)', val: 38, color: '#267652', note: 'Montreal Protokolü sayesinde küresel iş birliğiyle iyileşiyor!' }
+      { name: 'İklim Değişikliği', status: 'Aşıldı (2025)', val: 92, color: '#b83333', note: 'CO₂ ve radyatif zorlama güvenli eşiği belirgin biçimde aşmıştır.' },
+      { name: 'Ozon İncelmesi', status: 'Güvenli Bölgede (2025)', val: 38, color: '#267652', note: 'UV süzen ozon tabakası Montreal Protokolü sayesinde güvenli bölgededir.' },
+      { name: 'Aerosol Yüklemesi', status: 'Güvenli Bölgede (2025)', val: 46, color: '#267652', note: 'Küresel ölçekte güvenli sınırda kalan 2 süreçten biridir (bölgesel riskler sürer).' },
+      { name: 'Okyanus Asitlenmesi', status: 'Aşıldı (2025 Yeni!)', val: 78, color: '#c45732', note: '2025 değerlendirmesinde güvenli sınır aşıldı: CO₂ emilimi deniz pH’ını düşürüyor.' },
+      { name: 'Biyojeokimyasal (N-P)', status: 'Aşıldı (2025)', val: 95, color: '#991b1b', note: 'Aşırı azot ve fosfor yükü ötrofikasyon ve müsilaj krizlerini tetikliyor.' },
+      { name: 'Tatlı Su Değişimi', status: 'Aşıldı (2025)', val: 80, color: '#d48640', note: 'Hem tarımsal (yeşil su) hem temiz yüzey/yer altı (mavi su) döngüsü zorlanıyor.' },
+      { name: 'Biyosfer Bütünlüğü', status: 'Aşıldı (2025)', val: 98, color: '#991b1b', note: 'Genetik ve işlevsel tür yok oluş hızı kritik eşiğin çok üzerindedir.' },
+      { name: 'Kimyasal Kirlilik', status: 'Aşıldı (2025)', val: 88, color: '#b83333', note: 'Sentetik kimyasallar, Akdeniz’deki mikroplastikler (~730 t/gün) ve e-atıklar.' },
+      { name: 'Arazi Değişimi', status: 'Aşıldı (2025)', val: 82, color: '#c45732', note: 'Orman ve meranın kent, sanayi ve turizm alanlarına dönüşümü.' }
     ];
 
     let selB = boundaries[0];
@@ -675,8 +718,8 @@
         <div class="lab-shell">
           <div class="section-head" style="margin-bottom:4px">
             <div>
-              <h2>6. Ünite Laboratuvarı — 9 Gezegen Sınırı Radarı & Canlı Su Ayak İzi Hesaplayıcısı</h2>
-              <p>Sol tarafta 9 gezegen sınırı dilimlerine tıklayarak risk durumunu görün; sağ tarafta günlük su ayak izinizi canlı hesaplayın.</p>
+              <h2>6. Ünite Laboratuvarı — 2025 Gezegen Sınırları (7/9 Aşıldı) & Canlı Su Ayak İzi</h2>
+              <p>2025 değerlendirmesine göre <strong>7 sınır aşılmış</strong>, <strong>2 sınır (Ozon &amp; Aerosol) güvenli bölgede</strong> kalmıştır. Sağda günlük su ayak izinizi hesaplayın.</p>
             </div>
           </div>
           <div class="lab-grid">
@@ -706,6 +749,7 @@
                 <h4>${selB.name} — ${selB.status}</h4>
                 <p>${selB.note}</p>
               </div>
+              <small style="display:block;margin-top:6px;color:var(--ink-muted)"><strong>Dünya Limit Aşım Günü (GFN):</strong> 2024: 25 Temmuz · 2025: 24 Temmuz</small>
             </div>
 
             <div class="info-panel">
@@ -731,7 +775,10 @@
                 <div style="font-size:1.55rem;font-family:var(--font-serif);font-weight:800;color:${statusCol}">${w.total.toLocaleString('tr-TR')} Litre / Gün</div>
                 <div style="font-size:0.82rem;margin-top:4px">Doğrudan kullanım: <strong>${w.direct} L</strong> · Dolaylı (gıda/üretim): <strong>${w.virtual} L</strong></div>
                 <div style="font-size:0.82rem;font-weight:700;color:${statusCol};margin-top:4px">${statusTxt}</div>
-                <small style="display:block;margin-top:4px;color:var(--ink-muted)">Türkiye ortalaması ~3.500–4.000 L/gün (kişi başı yıllık su potansiyelimiz 1.300 m³ → Su Stresi!).</small>
+                <small style="display:block;margin-top:4px;color:var(--ink-muted)"><strong>TR Kişi Başı Su:</strong> 1927: 8.206 m³ → 2024: <strong>1.307 m³</strong> (Su Stresi) → 2053: 1.192 m³</small>
+              </div>
+              <div class="callout-box tip" style="padding:8px 10px;font-size:0.78rem">
+                <strong>suverimliligi.gov.tr Referansları (s. 198):</strong> 1 kg et = <strong>15.000 L</strong> · 1 pamuklu tişört = <strong>2.500 L</strong> · 1 hamburger = <strong>2.400 L</strong> · 100 g çikolata = 2.400 L · 1 kg şeker = 1.500 L
               </div>
             </div>
           </div>
@@ -757,19 +804,19 @@
   // ==================== LAB 7: KÜLTÜREL HİNTERLAND & ÖRNEK ÜLKELER ====================
   function renderLab7(container) {
     const regions = [
-      { id: 'balkan', name: 'Balkanlar', x: 245, y: 120, heritage: 'Mostar Köprüsü (Bosna), Üsküp Taşköprü, Prizren Sinan Paşa Camii', orgs: 'TİKA, Yunus Emre Enstitüsü, YTB, Maarif Vakfı', link: '500 yılı aşkın ortak Osmanlı mirası, vakıf şehirleri, Türkçe söz varlığı ve eğitim köprüleri.' },
-      { id: 'kafkas', name: 'Kafkaslar', x: 475, y: 132, heritage: 'Bakü İçerişehir, Şuşa, Gence, Ahıska mirası', orgs: 'TDT, TÜRKSOY, TİKA', link: 'Azerbaycan ile "Tek millet, iki devlet" kardeşliği, Bakü–Tiflis–Kars demir yolu ve TANAP/BTC enerji köprüsü.' },
-      { id: 'turkistan', name: 'Türkistan (Orta Asya)', x: 610, y: 130, heritage: 'Hoca Ahmet Yesevi Türbesi (Kazakistan), Semerkant & Buhara (Özbekistan)', orgs: 'TDT, TÜRKSOY, TİKA, Uluslararası Türk Akademisi', link: 'Türk dilinin ve medeniyetinin ana yurdu; Orta Koridor ticareti ve ortak alfabe/kültür birliği.' },
+      { id: 'balkan', name: 'Balkanlar', x: 245, y: 120, heritage: 'Sokullu Mehmet Paşa Köprüsü (Bosna Hersek), Başçarşı (Saraybosna), Ethem Bey Camisi (Arnavutluk), Gül Baba Türbesi (Macaristan)', orgs: 'TİKA, Yunus Emre Enstitüsü, YTB, Maarif Vakfı', link: 'Ortak Osmanlı mimari mirası ve 2013–2024’te artan ticaret/turizm bağı (Bulgaristan 4,95→7,79 mn bin $).' },
+      { id: 'kafkas', name: 'Kafkaslar', x: 475, y: 132, heritage: 'Merdakan Kalesi (Azerbaycan), Bakü İçerişehir, Şuşa', orgs: 'TDT, TÜRKSOY, TİKA', link: 'Azerbaycan’la 2013→2024 ticaret 3,79→4,90 mn bin $, turist 631→956 bin artış; TANAP/BTC köprüsü.' },
+      { id: 'turkistan', name: 'Türkistan (Orta Asya)', x: 610, y: 130, heritage: 'Hoca Ahmet Yesevi Türbesi (Kazakistan), Semerkant & Buhara (Özbekistan)', orgs: 'TDT, TÜRKSOY, TİKA', link: 'Özbekistan 2013→2024 dış ticaret 1,48→3,36 mn bin $, turist 129→570 bin ile hızlı büyüme.' },
       { id: 'kktc', name: 'KKTC', x: 356, y: 205, heritage: 'Lefkoşa Selimiye Camii, Girne Kalesi, Büyük Han', orgs: 'TİKA, YTB, KKTC Su Temin Projesi', link: 'Doğu Akdeniz’de ayrılmaz tarihî, kültürel ve stratejik kardeş coğrafya.' },
-      { id: 'ortadogu', name: 'Orta Doğu', x: 465, y: 245, heritage: 'Kudüs (Mescid-i Aksa), Şam, Bağdat, Hicaz Demiryolu mirası', orgs: 'TİKA, YEE, Kızılay', link: 'Ortak İslam medeniyeti, bilim, vakıf ve tarihî ticaret yolları.' },
-      { id: 'afrika', name: 'Afrika', x: 310, y: 305, heritage: 'Sevakin Adası (Sudan), Trablus, Tunus, Somali & Etiyopya projeleri', orgs: 'TİKA, Türkiye Maarif Vakfı, THY, YTB Bursları', link: 'Eşit ortaklık temelinde eğitim, tarım, hastane inşası, restorasyon ve insani kalkınma.' }
+      { id: 'ortadogu', name: 'Orta Doğu', x: 465, y: 245, heritage: 'İmam-ı Azam Ebu Hanife Külliyesi (Irak), Kudüs, Şam', orgs: 'TİKA, YEE, Kızılay', link: 'Irak 2013→2024 dış ticaret 13,11→14,83 mn bin $, turist 731→969 bin; ortak medeniyet bağı.' },
+      { id: 'afrika', name: 'Afrika', x: 310, y: 305, heritage: 'Keçiova Camisi (Cezayir), Sevakin Adası (Sudan), Trablus & Tunus', orgs: 'TİKA, Türkiye Maarif Vakfı, THY, YTB Bursları', link: 'Cezayir 2013→2024 ticaret 2,83→4,35 mn bin $, turist 118→324 bin; eşit ortaklık ve kalkınma.' }
     ];
 
     const comparisons = [
-      { id: 'tarim', label: 'Tarım: Hollanda vs Türkiye', bars: [{ name: 'Hollanda (41 bin km²)', val: 95, txt: '~120+ Milyar $ Tarım İhracatı (Dünya 2.’si)', col: '#be5430' }, { name: 'Türkiye (783 bin km²)', val: 38, txt: '~35+ Milyar $ (Fındık, İncir, Kayısı, Kiraz 1.’si)', col: '#0d6977' }], note: 'Hollanda küçük alanına rağmen akıllı seracılık, kooperatifçilik ve tohum teknolojisiyle birim alandan rekor gelir elde eder.' },
-      { id: 'sanayi', label: 'Sanayi: Almanya vs Mısır', bars: [{ name: 'Almanya (Ruhr + AB + Endüstri 4.0)', val: 94, txt: 'Otomotiv, Makine, Kimya (Yüksek Teknoloji)', col: '#1f5a85' }, { name: 'Mısır (Nil Deltası + Süveyş Bölgesi)', val: 58, txt: 'Tekstil, Gıda, Petrokimya, İnşaat (Genç İş Gücü)', col: '#be5430' }], note: 'Almanya taş kömürü (Ruhr), nehir/demir yolu ağı ve mesleki eğitimle yüksek katma değerli ağır sanayide liderdir. Mısır ise Süveyş Kanalı’nın küresel lojistik konumu, genç iş gücü ve Nil Deltası pazarıyla sanayileşmesini hızlandırmaktadır.' },
-      { id: 'maden', label: 'Madencilik: Avustralya', bars: [{ name: 'Avustralya Lityum Payı', val: 85, txt: 'Dünya 1.’si (~%45+ üretim)', col: '#267652' }, { name: 'Avustralya Demir Cevheri Payı', val: 78, txt: 'Dünya 1.’si (~%37 üretim)', col: '#a8751f' }], note: 'Yaşlı Prekambriyen kalkanı sayesinde metalik madenlerde küresel liderdir; otonom modern madencilik uygular.' },
-      { id: 'enerji', label: 'Enerji: Rusya vs Suudi Arabistan', bars: [{ name: 'Rusya Çeşitlendirilmiş Enerji Gücü', val: 95, txt: 'Doğal Gaz + Petrol + Kömür + Nükleer + HES', col: '#0d6977' }, { name: 'Suudi Arabistan Fosil & Güneş Gücü', val: 94, txt: 'OPEC Lideri Petrol (Gavar) + Vizyon 2030 Güneş', col: '#a8751f' }], note: 'Rusya Sibirya/Yamal gazı ve geniş boru hattı ağıyla çok çeşitli enerji kaynaklarına sahiptir. Suudi Arabistan ise düşük maliyetli dev petrol rezervleri ve Hürmüz Boğazı ihracatıyla öne çıkarken Vizyon 2030 kapsamında güneş enerjisine yönelmektedir.' }
+      { id: 'tarim', label: 'Tarım: Hollanda (2024)', bars: [{ name: 'Hollanda Tarım İhracatı (41.543 km²)', val: 92, txt: '129 Milyar € (Dünya 2.’si · Toplamın %19,3’ü)', col: '#be5430' }, { name: 'Hollanda GSYİH / İstihdam Payı', val: 14, txt: 'GSYİH %1,7 · İstihdam %2 (~14 milyar kg süt)', col: '#0d6977' }], note: 'Polder alanları (%20), Wageningen Ar-Ge, 4 yenilikçi teknoloji (sensör/otomasyon, biyoteknoloji, hidroponik, dikey tarım) ve Rotterdam/Amsterdam limanları sayesinde 667 milyar € toplam mal ihracatının %19,3’ünü tarımdan elde eder.' },
+      { id: 'sanayi', label: 'Sanayi: Almanya vs Mısır', bars: [{ name: 'Almanya İhracat / GSYİH / İstihdam', val: 84, txt: 'İhracat %84 · GSYİH %18 · İstihdam %27', col: '#1f5a85' }, { name: 'Mısır İhracat / GSYİH / İstihdam', val: 52, txt: 'İhracat %52 · GSYİH %14 · İstihdam %29', col: '#be5430' }], note: 'Almanya (~84 mn, %78 kentli) Kiel ve Ren–Main–Tuna kanalları, Ruhr ve yüksek Ar-Ge ile öne çıkar. Mısır (>108 mn, %44 kentli) Süveyş Kanalı (~20 bin gemi/yıl), genç iş gücü ve tekstil/gıda/kimya sektörüyle büyür.' },
+      { id: 'maden', label: 'Madencilik: Avustralya', bars: [{ name: 'Lityum Küresel Üretim Payı', val: 82, txt: 'Dünya 1.’si (%40,8 — Şili %22,6 · Çin %21,3)', col: '#267652' }, { name: 'Demir Cevheri Küresel Üretim Payı', val: 75, txt: 'Dünya 1.’si (%37,7 — Brezilya %17,5 · Çin %12,2)', col: '#a8751f' }], note: '2024’te GSYİH payı ~%14, istihdam ~%2, maden+enerji ihracatı >600 milyar AUD (enerji dışı >230 milyar AUD). Otonom araç, yapay zekâ ve rehabilitasyon teknikleri uygulanır.' },
+      { id: 'enerji', label: 'Enerji: Rusya vs S. Arabistan', bars: [{ name: 'Rusya Elektrik (Fosil %62)', val: 62, txt: '%46 DG · %19 Nükleer · %18 HES · %15 Kömür · %2 Diğer', col: '#0d6977' }, { name: 'S. Arabistan Elektrik (Fosil %99)', val: 99, txt: '%62 DG · %37 Petrol · %1 Yenilenebilir (2030 hedefi %50)', col: '#a8751f' }], note: 'Rusya doğal gaz rezervinde %22 ile dünya 1.’si (640 milyar m³/yıl) ve kömürde 2.’dir. Suudi Arabistan petrol rezervinde ~%17 ile 2., ihracatta 1.’dir (~542 mn ton, %75 Asya’ya); Vizyon 2030 ile %50 yenilenebilir elektrik hedefler.' }
     ];
 
     let activeReg = regions[0];

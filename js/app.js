@@ -202,7 +202,7 @@
 
       <div class="section-head">
         <div>
-          <h2>Tüm 11. Sınıf Coğrafya Üniteleri (Sayfa 14–277)</h2>
+          <h2>Tüm 11. Sınıf Coğrafya Üniteleri (Sayfa 14–282)</h2>
           <p>Üzerine tıklayarak konu anlatımı, konu sonu ödev kâğıdı, etkileşimli harita/laboratuvar, etkinlikler ve 3×20 ünite testlerine geçin.</p>
         </div>
       </div>
@@ -597,10 +597,10 @@
           sg
             ? `
               <div class="grid-activity-card activity-card">
-                <span class="activity-badge">Yapılandırılmış Grid (9 Kutucuk)</span>
+                <span class="activity-badge">Yapılandırılmış Grid (${sg.cells.length} Kutucuk)</span>
                 <h3>${sg.title}</h3>
                 <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary)">${sg.description}</p>
-                <div class="grid-9">
+                <div class="${sg.cells.length > 9 ? 'grid-12' : 'grid-9'}">
                   ${sg.cells.map((c) => `<div class="grid-9-cell"><strong>${c.num}</strong><span>${c.label}</span></div>`).join('')}
                 </div>
                 <div style="margin-top:14px;display:grid;gap:12px">
@@ -957,17 +957,41 @@
   // ==================== GLOSSARY VIEW ====================
   function renderGlossary(main) {
     const units = window.COG11.UNITS || [];
-    const allTerms = units.flatMap((u) =>
+    const bookTerms = (window.COG11.TEXTBOOK_GLOSSARY || []).map((g) => ({
+      term: g.term,
+      def: g.def,
+      unitId: 'book',
+      unitNum: null,
+      unitTitle: 'Kitap Sözlüğü (s. 266–268)'
+    }));
+    const unitTerms = units.flatMap((u) =>
       (u.glossary || []).map((g) => ({ ...g, unitNum: u.number, unitTitle: u.shortTitle, unitId: u.id }))
     );
+    const seen = new Set();
+    const allTerms = [];
+    unitTerms.forEach((t) => {
+      const k = t.term.toLocaleLowerCase('tr-TR');
+      if (!seen.has(k)) {
+        seen.add(k);
+        allTerms.push(t);
+      }
+    });
+    bookTerms.forEach((t) => {
+      const k = t.term.toLocaleLowerCase('tr-TR');
+      if (!seen.has(k)) {
+        seen.add(k);
+        allTerms.push(t);
+      }
+    });
 
     let filterText = '';
     let filterUnit = 'all';
 
     function draw() {
       const q = filterText.trim().toLocaleLowerCase('tr-TR');
-      const list = allTerms.filter((t) => {
-        if (filterUnit !== 'all' && t.unitId !== filterUnit) return false;
+      const sourceList = filterUnit === 'book' ? bookTerms : allTerms;
+      const list = sourceList.filter((t) => {
+        if (filterUnit !== 'all' && filterUnit !== 'book' && t.unitId !== filterUnit) return false;
         if (!q) return true;
         return t.term.toLocaleLowerCase('tr-TR').includes(q) || t.def.toLocaleLowerCase('tr-TR').includes(q);
       });
@@ -977,14 +1001,15 @@
           <div>
             <span class="kicker">TEMEL KAVRAMLAR ARŞİVİ</span>
             <h2>11. Sınıf Coğrafya Kavram Sözlüğü (${allTerms.length} Kavram)</h2>
-            <p>MEB Türkiye Yüzyılı Maarif Modeli anahtar kavramları ve sınav odaklı tanımları.</p>
+            <p>MEB Türkiye Yüzyılı Maarif Modeli ünite kavramları ve ders kitabı sözlüğü (s. 266–268, ${bookTerms.length} kavram).</p>
           </div>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
           <input id="gloss-search" type="search" value="${filterText}" placeholder="Kavram ara (ör. Mavi Vatan, Bor, Gezegen Sınırı)..." style="flex:1;min-width:220px;padding:10px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface)" />
           <select id="gloss-unit" style="padding:10px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface)">
-            <option value="all" ${filterUnit === 'all' ? 'selected' : ''}>Tüm Üniteler</option>
+            <option value="all" ${filterUnit === 'all' ? 'selected' : ''}>Tüm Kavramlar (${allTerms.length})</option>
+            <option value="book" ${filterUnit === 'book' ? 'selected' : ''}>Kitap Sözlüğü (s. 266–268)</option>
             ${units.map((u) => `<option value="${u.id}" ${filterUnit === u.id ? 'selected' : ''}>${u.number}. ${u.shortTitle}</option>`).join('')}
           </select>
         </div>
@@ -996,7 +1021,7 @@
                 <div class="glossary-card">
                   <strong>${t.term}</strong>
                   <p>${t.def}</p>
-                  <small>${t.unitNum}. Ünite · ${t.unitTitle}</small>
+                  <small>${t.unitId === 'book' ? 'Kitap Sözlüğü · s. 266–268' : `${t.unitNum}. Ünite · ${t.unitTitle}`}</small>
                 </div>
               `
             )
@@ -1031,14 +1056,23 @@
 
     const units = window.COG11.UNITS || [];
     const index = [];
+    const seenTerms = new Set();
     units.forEach((u) => {
       index.push({ type: 'Ünite', title: `${u.number}. Ünite: ${u.title}`, sub: u.pages, view: 'unit', unitId: u.id, tab: 'lesson', tidx: 0 });
       u.topics.forEach((t, ti) => {
         index.push({ type: t.code, title: t.title, sub: `${u.number}. Ünite · ${t.pages}`, view: 'unit', unitId: u.id, tab: 'lesson', tidx: ti });
       });
       (u.glossary || []).forEach((g) => {
+        seenTerms.add(g.term.toLocaleLowerCase('tr-TR'));
         index.push({ type: 'Kavram', title: g.term, sub: g.def.slice(0, 75) + '...', view: 'glossary' });
       });
+    });
+    (window.COG11.TEXTBOOK_GLOSSARY || []).forEach((g) => {
+      const k = g.term.toLocaleLowerCase('tr-TR');
+      if (!seenTerms.has(k)) {
+        seenTerms.add(k);
+        index.push({ type: 'Kitap Sözlüğü', title: g.term, sub: g.def.slice(0, 75) + '...', view: 'glossary' });
+      }
     });
 
     input.addEventListener('input', () => {
