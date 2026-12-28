@@ -4,7 +4,8 @@
   const SELECTOR =
     '#main-content .lesson-section, #main-content .callout-box, #main-content .data-table-wrap, #main-content .outcome-box, ' +
     '#main-content .activity-card, #main-content .quiz-q-card, #main-content .lab-shell, #main-content .info-panel, ' +
-    '#main-content .unit-banner-media, #main-content .reinforce-box, #main-content .intro-card, #main-content .toc-card, #main-content .map-card';
+    '#main-content .unit-banner-media, #main-content .reinforce-box, #main-content .intro-card, #main-content .toc-card, #main-content .map-card, ' +
+    '#main-content .homework-card, #main-content .worksheet-card, #main-content .mock-card, #main-content .grid-activity-card';
   const THRESHOLD = 0.6;
   let overlay = null;
   let current = null; // { node, placeholder, parent }

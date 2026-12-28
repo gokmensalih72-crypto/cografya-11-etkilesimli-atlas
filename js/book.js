@@ -7,13 +7,13 @@
   // Gerçek sayfa numaralı içindekiler
   const TOC = [
     { id: 'tanitim', title: 'Kitabın Tanıtımı', page: 9, kind: 'guide' },
-    { unit: 1, title: 'Coğrafyanın Doğası', page: 14, end: 29, items: [['1.1. Coğrafyanın Doğası ve Mekânsal Sorunlar', 18, 'lesson'], ['Ölçme ve Değerlendirme', 26, 'quiz']] },
-    { unit: 2, title: 'Mekânsal Bilgi Teknolojileri', page: 30, end: 51, items: [['2.1. Mekânsal Bilgi Teknolojileri ve Web CBS', 33, 'lesson'], ['Ölçme ve Değerlendirme', 47, 'quiz']] },
-    { unit: 3, title: 'Doğal Sistemler ve Süreçler', page: 52, end: 81, items: [['3.1. Su Kaynakları ve Su Döngüsü', 56, 'lesson'], ['3.2. Türkiye’nin Su Kaynakları ve Mavi Vatan', 69, 'lesson'], ['Ölçme ve Değerlendirme', 76, 'quiz']] },
-    { unit: 4, title: 'Beşerî Sistemler ve Süreçler', page: 82, end: 109, items: [['4.1. Yerleşme Desenleri ve Mekânsal Hiyerarşi', 85, 'lesson'], ['4.2. Yerleşmelerin Etki Alanları', 95, 'lesson'], ['Ölçme ve Değerlendirme', 103, 'quiz']] },
-    { unit: 5, title: 'Ekonomik Faaliyetler ve Etkileri', page: 110, end: 175, items: [['5.1. Tarım ve Gıda Güvencesi', 114, 'lesson'], ['5.2. Sürdürülebilir Tarım', 122, 'lesson'], ['5.3. Stratejik ve Kritik Madenler', 138, 'lesson'], ['5.4. Enerji Kaynakları ve Koridorları', 147, 'lesson'], ['5.5. Sanayileşmenin Mekânsal Etkileri', 156, 'lesson'], ['Ölçme ve Değerlendirme', 166, 'quiz']] },
-    { unit: 6, title: 'Afetler ve Sürdürülebilir Çevre', page: 176, end: 225, items: [['6.1. Gezegen Sınırları', 179, 'lesson'], ['6.2. Küresel İklim Değişikliği ve Uyum', 188, 'lesson'], ['6.3. Türkiye’de Suyun Sürdürülebilir Kullanımı', 197, 'lesson'], ['Ölçme ve Değerlendirme', 216, 'quiz']] },
-    { unit: 7, title: 'Bölgeler, Ülkeler ve Küresel Bağlantılar', page: 226, end: 265, items: [['7.1. Kültürel Hinterland', 230, 'lesson'], ['7.2. Hollanda Tarımı', 233, 'lesson'], ['7.3. Almanya ve Mısır Sanayileşmesi', 238, 'lesson'], ['7.4. Avustralya Madenciliği', 246, 'lesson'], ['7.5. Rusya ve Suudi Arabistan Enerji', 250, 'lesson'], ['Ölçme ve Değerlendirme', 260, 'quiz']] },
+    { unit: 1, title: 'Coğrafyanın Doğası', page: 14, end: 29, items: [['1.1. Coğrafyanın Doğası ve Mekânsal Sorunlar', 18, 'lesson', 0], ['Ölçme ve Değerlendirme', 26, 'quiz', 0]] },
+    { unit: 2, title: 'Mekânsal Bilgi Teknolojileri', page: 30, end: 51, items: [['2.1. Mekânsal Bilgi Teknolojileri ve Web CBS', 33, 'lesson', 0], ['Ölçme ve Değerlendirme', 47, 'quiz', 0]] },
+    { unit: 3, title: 'Doğal Sistemler ve Süreçler', page: 52, end: 81, items: [['3.1. Su Kaynakları ve Su Döngüsü', 56, 'lesson', 0], ['3.2. Türkiye’nin Su Kaynakları ve Mavi Vatan', 69, 'lesson', 1], ['Ölçme ve Değerlendirme', 76, 'quiz', 0]] },
+    { unit: 4, title: 'Beşerî Sistemler ve Süreçler', page: 82, end: 109, items: [['4.1. Yerleşme Desenleri ve Mekânsal Hiyerarşi', 85, 'lesson', 0], ['4.2. Yerleşmelerin Etki Alanları', 95, 'lesson', 1], ['Ölçme ve Değerlendirme', 103, 'quiz', 0]] },
+    { unit: 5, title: 'Ekonomik Faaliyetler ve Etkileri', page: 110, end: 175, items: [['5.1. Tarım ve Gıda Güvencesi', 114, 'lesson', 0], ['5.2. Sürdürülebilir Tarım', 122, 'lesson', 1], ['5.3. Stratejik ve Kritik Madenler', 138, 'lesson', 2], ['5.4. Enerji Kaynakları ve Koridorları', 147, 'lesson', 3], ['5.5. Sanayileşmenin Mekânsal Etkileri', 156, 'lesson', 4], ['Ölçme ve Değerlendirme', 166, 'quiz', 0]] },
+    { unit: 6, title: 'Afetler ve Sürdürülebilir Çevre', page: 176, end: 225, items: [['6.1. Gezegen Sınırları', 179, 'lesson', 0], ['6.2. Küresel İklim Değişikliği ve Uyum', 188, 'lesson', 1], ['6.3. Türkiye’de Suyun Sürdürülebilir Kullanımı', 197, 'lesson', 2], ['Ölçme ve Değerlendirme', 216, 'quiz', 0]] },
+    { unit: 7, title: 'Bölgeler, Ülkeler ve Küresel Bağlantılar', page: 226, end: 265, items: [['7.1. Kültürel Hinterland', 230, 'lesson', 0], ['7.2. Hollanda Tarımı', 233, 'lesson', 1], ['7.3. Almanya ve Mısır Sanayileşmesi', 238, 'lesson', 2], ['7.4. Avustralya Madenciliği', 246, 'lesson', 3], ['7.5. Rusya ve Suudi Arabistan Enerji', 250, 'lesson', 4], ['Ölçme ve Değerlendirme', 260, 'quiz', 0]] },
     { id: 'sozluk', title: 'Sözlük', page: 266, kind: 'back' },
     { id: 'kaynakca', title: 'Kaynakça', page: 269, kind: 'back' },
     { id: 'karekod', title: 'Cevap Anahtarı Karekodu · Görsel, Genel Ağ ve E-İçerik Kaynakçası Karekodu', page: 274, kind: 'back' },
@@ -27,10 +27,6 @@
   try { store.pageSeen = JSON.parse(localStorage.getItem('cog11_pages_v1') || '{}'); } catch (e) {}
   const markPage = (p) => { store.pageSeen[p] = 1; try { localStorage.setItem('cog11_pages_v1', JSON.stringify(store.pageSeen)); } catch (e) {} };
 
-  function openUnit(num, tab) {
-    C.openUnitTab(num, tab);
-  }
-
   function locate(page) {
     if (page <= 6) return { tab: 'intro' };
     if (page <= 8) return { tab: 'toc' };
@@ -38,9 +34,18 @@
     for (const e of TOC) {
       if (e.unit && page >= e.page && page <= e.end) {
         let tab = 'lesson';
-        (e.items || []).forEach((it) => { if (page >= it[1]) tab = it[2]; });
-        if (page < (e.items[0] ? e.items[0][1] : 0)) tab = 'lesson';
-        return { unit: e.unit, tab };
+        let topicIndex = 0;
+        (e.items || []).forEach((it) => {
+          if (page >= it[1]) {
+            tab = it[2];
+            topicIndex = it[3] || 0;
+          }
+        });
+        if (page < (e.items[0] ? e.items[0][1] : 0)) {
+          tab = 'lesson';
+          topicIndex = 0;
+        }
+        return { unit: e.unit, tab, topicIndex };
       }
     }
     if (page >= 266 && page <= 268) return { tab: 'back', sub: 'sozluk' };
@@ -65,8 +70,6 @@
     return `
       <div class="intro-card"><h3>İstiklâl Marşı</h3>
       <div class="poem">Korkma, sönmez bu şafaklarda yüzen al sancak;<br>Sönmeden yurdumun üstünde tüten en son ocak.<br>O benim milletimin yıldızıdır, parlayacak;<br>O benimdir, o benim milletimindir ancak.<br><br>Çatma, kurban olayım, çehreni ey nazlı hilâl!<br>Kahraman ırkıma bir gül! Ne bu şiddet, bu celâl?<br>Sana olmaz dökülen kanlarımız sonra helâl,<br>Hakkıdır, Hakk’a tapan, milletimin istiklâl.<br><br><em>Mehmet Âkif ERSOY</em></div></div>
-      <div class="intro-card"><h3>Atatürk’ün Gençliğe Hitabesi</h3>
-      <div class="poem">Ey Türk gençliği! Birinci vazifen, Türk istiklâlini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.<br><br>Mevcudiyetinin ve istikbalinin yegâne temeli budur. Bu temel, senin en kıymetli hazinendir. İstikbalde dahi, seni bu hazineden mahrum etmek isteyecek dâhilî ve haricî bedhahların olacaktır. Bir gün, istiklâl ve Cumhuriyeti müdafaa mecburiyetine düşersen, vazifeye atılmak için içinde bulunacağın vaziyetin imkân ve şeraitini düşünmeyeceksin! Bu imkân ve şerait, çok namüsait bir mahiyette tezahür edebilir. İstiklâl ve Cumhuriyetine kastedecek düşmanlar, bütün dünyada emsali görülmemiş bir galibiyetin mümessili olabilirler… Ey Türk istikbalinin evlâdı! İşte, bu ahval ve şerait içinde dahi vazifen, Türk istiklâl ve Cumhuriyetini kurtarmaktır! Muhtaç olduğun kudret, damarlarındaki asil kanda mevcuttur!<br><br><em>Mustafa Kemal ATATÜRK</em></div></div>
       <div class="intro-card"><h3>Bu Uygulama Hakkında</h3><p>${SCHOOL} · Coğrafya Öğretmeni <strong>Salih GÖKMEN</strong> için hazırlanmış; MEB Türkiye Yüzyılı Maarif Modeli 11. Sınıf Coğrafya programının (7 ünite, 138 ders saati) <strong>sayfa planına uygun</strong> etkileşimli ders uygulamasıdır. İçerikler müfredata uygun özgün anlatımla hazırlanmıştır; birebir ders kitabı metni değildir.</p></div>`;
   }
 
@@ -139,7 +142,7 @@
       page = Number(page); if (!page || page < 1 || page > 277) return;
       markPage(page);
       const loc = locate(page);
-      if (loc.unit) C.openUnitTab(loc.unit, loc.tab);
+      if (loc.unit) C.openUnitTab(loc.unit, loc.tab, loc.topicIndex || 0);
       else { st.bookTab = loc.tab; if (loc.sub) st.bookSub = loc.sub; C.rerender(); }
     };
     main.querySelectorAll('[data-go-page]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goPage)));

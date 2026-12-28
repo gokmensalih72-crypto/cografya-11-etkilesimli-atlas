@@ -1,17 +1,20 @@
 (function () {
   window.COG11 = window.COG11 || {};
 
-  const STORAGE_KEY = 'cog11_habibullah_state_v1';
+  const STORAGE_KEY = 'cog11_habibullah_state_v2';
+  const LEGACY_STORAGE_KEY = 'cog11_habibullah_state_v1';
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
   const appState = {
-    view: 'home', // 'home' | 'unit' | 'labs-hub' | 'exams-hub' | 'glossary'
+    view: 'home', // 'home' | 'unit' | 'labs-hub' | 'exams-hub' | 'mock-exams' | 'glossary' | 'book'
     unitId: 'unite-1',
     unitTab: 'lesson', // 'lesson' | 'lab' | 'activities' | 'quiz'
+    quizTestNo: 1, // 1 | 2 | 3 | 'all'
     topicIndex: 0,
     track: 4, // 4 or 2 weekly hours
     completedTopics: {},
     quizAnswers: {},
+    activityState: {},
     darkMode: false,
     smartboardMode: false,
     fontScale: 16
@@ -19,10 +22,12 @@
 
   function loadPersisted() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed.completedTopics) appState.completedTopics = parsed.completedTopics;
+      if (parsed.quizAnswers) appState.quizAnswers = parsed.quizAnswers;
+      if (parsed.activityState) appState.activityState = parsed.activityState;
       if (parsed.darkMode) appState.darkMode = Boolean(parsed.darkMode);
       if (parsed.smartboardMode) appState.smartboardMode = Boolean(parsed.smartboardMode);
       if (parsed.track === 2 || parsed.track === 4) appState.track = parsed.track;
@@ -35,6 +40,8 @@
         STORAGE_KEY,
         JSON.stringify({
           completedTopics: appState.completedTopics,
+          quizAnswers: appState.quizAnswers,
+          activityState: appState.activityState,
           darkMode: appState.darkMode,
           smartboardMode: appState.smartboardMode,
           track: appState.track
@@ -182,9 +189,9 @@
           <small>Mavi Vatan, Web CBS, 9 Gezegen Sınırı...</small>
         </div>
         <div class="stat-tile">
-          <strong>91 Soru</strong>
-          <span>70 Test + 21 Açık Uçlu</span>
-          <small>Anında çözümlü + A4 PDF tarama merkezi</small>
+          <strong>${(window.COG11.MCQ_BANK || []).length + (window.COG11.OPEN_BANK || []).length} Soru</strong>
+          <span>${(window.COG11.MCQ_BANK || []).length} Test + ${(window.COG11.OPEN_BANK || []).length} Açık Uçlu</span>
+          <small>3×20 ünite testi, 8 MEB senaryo, 3 deneme</small>
         </div>
         <div class="stat-tile">
           <strong>Pardus ETAP</strong>
@@ -195,8 +202,8 @@
 
       <div class="section-head">
         <div>
-          <h2>Tüm 11. Sınıf Coğrafya Üniteleri (Sayfa 14–284)</h2>
-          <p>Üzerine tıklayarak konu anlatımı, etkileşimli harita/laboratuvar, kitap etkinlikleri ve ünite testine geçin.</p>
+          <h2>Tüm 11. Sınıf Coğrafya Üniteleri (Sayfa 14–277)</h2>
+          <p>Üzerine tıklayarak konu anlatımı, konu sonu ödev kâğıdı, etkileşimli harita/laboratuvar, etkinlikler ve 3×20 ünite testlerine geçin.</p>
         </div>
       </div>
 
@@ -205,6 +212,7 @@
           .map((u) => {
             const hrs = appState.track === 4 ? u.hours4 : u.hours2;
             const visibleTopics = u.topics.filter((t) => appState.track === 4 || t.in2Hour);
+            const uMcqCount = (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === u.id).length;
             return `
               <article class="unit-card" data-card-unit="${u.id}">
                 <div class="unit-card-img">
@@ -221,7 +229,7 @@
                       .join('')}
                   </div>
                   <div class="unit-card-foot">
-                    <span>${visibleTopics.length} Konu · Lab + Etkinlik + 10 Test</span>
+                    <span>${visibleTopics.length} Konu · Lab + Ödev + ${uMcqCount} Test</span>
                     <strong style="color:var(--teal)">İncele →</strong>
                   </div>
                 </div>
@@ -266,13 +274,15 @@
     const visibleTopics = unit.topics.filter((t) => appState.track === 4 || t.in2Hour);
     if (appState.topicIndex >= visibleTopics.length) appState.topicIndex = 0;
 
+    const unitMcqTotal = (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === unit.id).length;
+
     main.innerHTML = `
       <section class="unit-banner">
         <div class="unit-banner-media">
           <img src="${unit.image}" alt="${unit.title}" />
           <div class="unit-banner-overlay">
-            <span class="unit-card-badge" style="position:static;align-self:flex-start;background:${unit.color}">${unit.number}. ÜNİTE · ${unit.pages}</span>
-            <h1>${unit.title}</h1>
+            <span class="unit-card-badge toc-click" id="banner-toc-badge" title="İçindekiler sayfasına dön" style="position:static;align-self:flex-start;background:${unit.color};cursor:pointer">${unit.number}. ÜNİTE · ${unit.pages} ↩</span>
+            <h1 id="banner-toc-title" title="İçindekiler sayfasına dön" style="cursor:pointer">${unit.title}</h1>
             <p>${unit.summary}</p>
           </div>
         </div>
@@ -300,14 +310,17 @@
           <span data-icon="layers"></span> Etkinlikler & Performans
         </button>
         <button type="button" class="tab-btn ${appState.unitTab === 'quiz' ? 'active' : ''}" data-utab="quiz">
-          <span data-icon="award"></span> Ünite Testi (10 Soru)
+          <span data-icon="award"></span> Ünite Testi (${unitMcqTotal} Soru)
         </button>
       </div>
 
       <div id="unit-tab-stage"></div>
     `;
 
-    main.querySelector('#btn-back-toc').addEventListener('click', () => { appState.bookTab = 'toc'; window.COG11.navigate('book'); });
+    const backToToc = () => { appState.bookTab = 'toc'; window.COG11.navigate('book'); };
+    main.querySelector('#btn-back-toc').addEventListener('click', backToToc);
+    main.querySelector('#banner-toc-badge').addEventListener('click', backToToc);
+    main.querySelector('#banner-toc-title').addEventListener('click', backToToc);
     if (window.COG11.markPage) { const mp = { 1: 14, 2: 30, 3: 52, 4: 82, 5: 110, 6: 176, 7: 226 }; window.COG11.markPage(mp[unit.number]); }
     main.querySelector('#unit-quick-print').addEventListener('click', () => {
       window.COG11.openPrintWithPreset('p-u' + unit.number);
@@ -423,7 +436,12 @@
           <button type="button" class="btn btn-primary" id="btn-go-act">Etkinlikler & Performans Görevine Geç →</button>
         </div>
       </article>
+      <div id="topic-homework-host"></div>
     `;
+
+    if (window.COG11.renderTopicHomework) {
+      window.COG11.renderTopicHomework(stage.querySelector('#topic-homework-host'), unit, topic);
+    }
 
     stage.querySelectorAll('[data-tidx]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -458,23 +476,79 @@
       .map((m, i) => ({ text: m.right, origIdx: i }))
       .sort((a, b) => a.text.localeCompare(b.text, 'tr'));
 
+    if (!appState.activityState[unit.id]) {
+      appState.activityState[unit.id] = { matched: {}, tfPicked: {}, ws: {}, checks: {}, grid: {} };
+    }
+    const uState = appState.activityState[unit.id];
+    uState.matched = uState.matched || {};
+    uState.tfPicked = uState.tfPicked || {};
+    uState.ws = uState.ws || {};
+    uState.checks = uState.checks || {};
+    uState.grid = uState.grid || {};
+
     let selectedLeft = null;
-    const matched = {};
-    const tfPicked = {};
+
+    function escAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function printWorksheet() {
+      const ws = act.worksheet;
+      if (!ws) return;
+      const pt = document.getElementById('print-sheet');
+      if (!pt) return;
+      pt.innerHTML = `
+        <div class="a4-paper">
+          <div class="paper-header">
+            <div class="paper-header-top">
+              <div class="meb-line">T.C. MİLLÎ EĞİTİM BAKANLIĞI · 2026–2027 EĞİTİM ÖĞRETİM YILI</div>
+              <div class="school-line">HABİBULLAH ÜSTÜN KIZ ANADOLU İMAM HATİP LİSESİ</div>
+              <div class="exam-title-line">11. SINIF COĞRAFYA — ${escAttr(ws.title).toUpperCase('tr-TR')}</div>
+            </div>
+            <div class="paper-meta-grid">
+              <div><strong>Adı Soyadı:</strong> ....................................</div>
+              <div><strong>Sınıf / No:</strong> 11 / ___ &nbsp; <strong>No:</strong> .....</div>
+              <div><strong>Tarih:</strong> ${new Date().toLocaleDateString('tr-TR')}</div>
+            </div>
+          </div>
+          <p style="font-size:9.2pt;margin:8px 0 12px">${escAttr(ws.description)}</p>
+          ${ws.fields
+            .map(
+              (f) => `
+                <div style="margin-bottom:14px;border:1px solid #888;padding:8px 10px;border-radius:4px;break-inside:avoid">
+                  <div style="font-weight:700;font-size:9.5pt;margin-bottom:6px">${escAttr(f.label)}</div>
+                  <div style="min-height:64px;font-size:9.2pt;white-space:pre-wrap">${escAttr(uState.ws[f.id] || '') || '<div class="paper-write-line"></div><div class="paper-write-line"></div><div class="paper-write-line"></div>'}</div>
+                </div>`
+            )
+            .join('')}
+          <div class="paper-footer">
+            <span><strong>Okul:</strong> Habibullah Üstün Kız AİHL</span>
+            <span><strong>Öğretmen:</strong> Salih GÖKMEN</span>
+          </div>
+        </div>`;
+      window.print();
+    }
 
     function draw() {
-      const doneMatch = Object.keys(matched).length;
+      const doneMatch = Object.keys(uState.matched).length;
+      const sg = act.structuredGrid;
+      const ws = act.worksheet;
+      const se = act.selfEval;
+
       stage.innerHTML = `
         <!-- Activity 1: Matching -->
         <div class="activity-card">
-          <span class="activity-badge">Etkileşimli Eşleştirme · ${doneMatch}/${act.matching.length}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="activity-badge">Etkileşimli Eşleştirme · ${doneMatch}/${act.matching.length}</span>
+            ${doneMatch > 0 ? '<button type="button" class="btn btn-sm" id="act-reset-match">Sıfırla</button>' : ''}
+          </div>
           <h3>${act.matchingTitle}</h3>
           <p style="margin:0;color:var(--ink-secondary);font-size:0.88rem">${act.matchingDesc}</p>
           <div class="match-grid">
             <div class="match-col">
               ${act.matching
                 .map((m, i) => {
-                  const isM = matched[i];
+                  const isM = uState.matched[i];
                   const isS = selectedLeft === i;
                   return `<button type="button" class="match-btn ${isM ? 'matched' : isS ? 'selected' : ''}" data-mleft="${i}" ${isM ? 'disabled' : ''}>${i + 1}. ${m.left}</button>`;
                 })
@@ -483,7 +557,7 @@
             <div class="match-col">
               ${rightShuffled
                 .map((r) => {
-                  const isM = matched[r.origIdx];
+                  const isM = uState.matched[r.origIdx];
                   return `<button type="button" class="match-btn ${isM ? 'matched' : ''}" data-mright="${r.origIdx}" ${isM ? 'disabled' : ''}>${isM ? '✓ ' : ''}${r.text}</button>`;
                 })
                 .join('')}
@@ -494,12 +568,12 @@
 
         <!-- Activity 2: True / False -->
         <div class="activity-card">
-          <span class="activity-badge">Kavram Kontrolü</span>
+          <span class="activity-badge">Kavram Kontrolü · ${act.trueFalse.length} Madde</span>
           <h3>${act.tfTitle}</h3>
           <div style="margin-top:12px">
             ${act.trueFalse
               .map((item, idx) => {
-                const pick = tfPicked[idx];
+                const pick = uState.tfPicked[idx];
                 const isDone = pick !== undefined;
                 const isOk = pick === item.answer;
                 return `
@@ -518,6 +592,71 @@
               .join('')}
           </div>
         </div>
+
+        ${
+          sg
+            ? `
+              <div class="grid-activity-card activity-card">
+                <span class="activity-badge">Yapılandırılmış Grid (9 Kutucuk)</span>
+                <h3>${sg.title}</h3>
+                <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary)">${sg.description}</p>
+                <div class="grid-9">
+                  ${sg.cells.map((c) => `<div class="grid-9-cell"><strong>${c.num}</strong><span>${c.label}</span></div>`).join('')}
+                </div>
+                <div style="margin-top:14px;display:grid;gap:12px">
+                  ${sg.questions
+                    .map((q, qi) => {
+                      const qst = uState.grid[qi] || { picks: [], checked: false };
+                      const rightSet = q.answers.slice().sort().join(',');
+                      const pickSet = (qst.picks || []).slice().sort().join(',');
+                      const isPerfect = qst.checked && rightSet === pickSet;
+                      return `
+                        <div class="grid-q-row">
+                          <div style="font-weight:700;margin-bottom:6px">${q.prompt}</div>
+                          <div class="grid-num-btns">
+                            ${sg.cells
+                              .map((c) => {
+                                const on = (qst.picks || []).includes(c.num);
+                                const isAns = q.answers.includes(c.num);
+                                const cls = qst.checked ? (isAns && on ? 'ok' : isAns ? 'miss' : on ? 'bad' : '') : on ? 'sel' : '';
+                                return `<button type="button" class="grid-num-btn ${cls}" data-gq="${qi}:${c.num}">${c.num}</button>`;
+                              })
+                              .join('')}
+                            <button type="button" class="btn btn-sm btn-primary" data-gcheck="${qi}">Kontrol Et</button>
+                          </div>
+                          ${qst.checked ? `<small style="display:block;margin-top:6px;font-weight:600;color:${isPerfect ? 'var(--emerald)' : 'var(--terracotta)'}">${isPerfect ? '✅ Tam doğru!' : `Doğru kutucuklar: ${q.answers.join(', ')}.`} ${q.explanation}</small>` : ''}
+                        </div>`;
+                    })
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
+
+        ${
+          ws
+            ? `
+              <div class="worksheet-card activity-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                  <span class="activity-badge">Dijital Doldurulabilir Çalışma Yaprağı</span>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-print-ws">🖨️ Çalışma Yaprağını A4 Yazdır</button>
+                </div>
+                <h3>${ws.title}</h3>
+                <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-secondary)">${ws.description}</p>
+                <div style="display:grid;gap:10px">
+                  ${ws.fields
+                    .map(
+                      (f) => `
+                        <label class="ws-field">
+                          <span>${f.label}</span>
+                          <textarea rows="3" data-ws-field="${f.id}" placeholder="${escAttr(f.placeholder)}">${escAttr(uState.ws[f.id] || '')}</textarea>
+                        </label>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
 
         <!-- Activity 3: Open-Ended Textbook Questions -->
         <div class="activity-card">
@@ -552,7 +691,33 @@
             </table>
           </div>
         </div>
+
+        ${
+          se
+            ? `
+              <div class="activity-card">
+                <span class="activity-badge">Kontrol Listesi / Öz–Akran–Grup Değerlendirme</span>
+                <h3>${se.title}</h3>
+                <div class="checklist-list">
+                  ${se.items
+                    .map(
+                      (item, i) => `
+                        <label class="checklist-item">
+                          <input type="checkbox" data-se-chk="${i}" ${uState.checks[i] ? 'checked' : ''} />
+                          <span>${item}</span>
+                        </label>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
       `;
+
+      const rstBtn = stage.querySelector('#act-reset-match');
+      if (rstBtn) {
+        rstBtn.addEventListener('click', () => { uState.matched = {}; selectedLeft = null; persist(); draw(); });
+      }
 
       stage.querySelectorAll('[data-mleft]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -566,8 +731,9 @@
           if (selectedLeft === null) return;
           const rIdx = Number(btn.dataset.mright);
           if (rIdx === selectedLeft) {
-            matched[selectedLeft] = true;
+            uState.matched[selectedLeft] = true;
             selectedLeft = null;
+            persist();
             draw();
           } else {
             btn.classList.add('wrong-flash');
@@ -579,8 +745,51 @@
       stage.querySelectorAll('[data-tf]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const [idx, val] = btn.dataset.tf.split(':');
-          tfPicked[Number(idx)] = val === 'true';
+          uState.tfPicked[Number(idx)] = val === 'true';
+          persist();
           draw();
+        });
+      });
+
+      stage.querySelectorAll('[data-gq]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [qi, numStr] = btn.dataset.gq.split(':');
+          const num = Number(numStr);
+          uState.grid[qi] = uState.grid[qi] || { picks: [], checked: false };
+          const arr = uState.grid[qi].picks;
+          const pos = arr.indexOf(num);
+          if (pos >= 0) arr.splice(pos, 1);
+          else arr.push(num);
+          uState.grid[qi].checked = false;
+          persist();
+          draw();
+        });
+      });
+
+      stage.querySelectorAll('[data-gcheck]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qi = btn.dataset.gcheck;
+          uState.grid[qi] = uState.grid[qi] || { picks: [], checked: false };
+          uState.grid[qi].checked = true;
+          persist();
+          draw();
+        });
+      });
+
+      stage.querySelectorAll('[data-ws-field]').forEach((ta) => {
+        ta.addEventListener('input', () => {
+          uState.ws[ta.dataset.wsField] = ta.value;
+          persist();
+        });
+      });
+
+      const wsPrintBtn = stage.querySelector('#btn-print-ws');
+      if (wsPrintBtn) wsPrintBtn.addEventListener('click', printWorksheet);
+
+      stage.querySelectorAll('[data-se-chk]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          uState.checks[cb.dataset.seChk] = cb.checked;
+          persist();
         });
       });
     }
@@ -588,9 +797,10 @@
   }
 
   function renderUnitQuiz(stage, unit) {
-    const questions = (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === unit.id);
+    const allUnitQs = (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === unit.id);
 
     function draw() {
+      const questions = appState.quizTestNo === 'all' ? allUnitQs : allUnitQs.filter((q) => q.testNo === Number(appState.quizTestNo));
       let answered = 0;
       let correct = 0;
       questions.forEach((q) => {
@@ -600,16 +810,26 @@
         }
       });
 
+      const testCounts = [1, 2, 3].map((n) => allUnitQs.filter((q) => q.testNo === n).length);
+      const testLabel = appState.quizTestNo === 'all' ? `Tümü (${allUnitQs.length} Soru)` : `Test ${appState.quizTestNo} (${questions.length} Soru)`;
+
       stage.innerHTML = `
+        <div class="quiz-test-tabs">
+          <button type="button" class="tab-btn ${appState.quizTestNo === 1 ? 'active' : ''}" data-qtest="1">Test 1 (${testCounts[0]} Soru)</button>
+          <button type="button" class="tab-btn ${appState.quizTestNo === 2 ? 'active' : ''}" data-qtest="2">Test 2 (${testCounts[1]} Soru)</button>
+          <button type="button" class="tab-btn ${appState.quizTestNo === 3 ? 'active' : ''}" data-qtest="3">Test 3 (${testCounts[2]} Soru)</button>
+          <button type="button" class="tab-btn ${appState.quizTestNo === 'all' ? 'active' : ''}" data-qtest="all">Tümü (${allUnitQs.length} Soru)</button>
+        </div>
+
         <div class="activity-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
           <div>
-            <h3 style="margin:0">${unit.number}. Ünite Ölçme ve Değerlendirme Testi</h3>
+            <h3 style="margin:0">${unit.number}. Ünite — ${testLabel}</h3>
             <small style="color:var(--ink-muted)">Cevaplanan: <strong>${answered}/${questions.length}</strong> · Doğru: <strong style="color:var(--emerald)">${correct}</strong> · Başarı: <strong>${answered ? Math.round((correct / answered) * 100) : 0}%</strong></small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-sm" id="quiz-reset">Testi Sıfırla</button>
+            <button type="button" class="btn btn-sm" id="quiz-reset">Bu Testi Sıfırla</button>
             <button type="button" class="btn btn-sm btn-primary" id="quiz-print-pdf">
-              <span data-icon="printer"></span> A4 Tarama Testi Olarak Yazdır
+              <span data-icon="printer"></span> Bu Testi A4 Yazdır
             </button>
           </div>
         </div>
@@ -622,7 +842,10 @@
               <div class="quiz-q-card">
                 <div class="quiz-q-meta">
                   <span>Soru ${idx + 1} / ${questions.length} · <strong>${q.outcome}</strong></span>
-                  <span class="meta-pill">${q.difficulty}</span>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                    <span class="meta-pill">${q.difficulty}</span>
+                    <button type="button" class="btn btn-sm" data-qproj="${idx}">📽 Tahtaya Yansıt</button>
+                  </div>
                 </div>
                 <p class="quiz-stem">${q.stem}</p>
                 <div class="quiz-options">
@@ -651,21 +874,39 @@
 
       window.COG11.hydrateIcons(stage);
 
+      stage.querySelectorAll('[data-qtest]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.quizTestNo = btn.dataset.qtest === 'all' ? 'all' : Number(btn.dataset.qtest);
+          draw();
+        });
+      });
+
       stage.querySelectorAll('[data-qopt]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const [qid, oi] = btn.dataset.qopt.split(':');
           appState.quizAnswers[qid] = Number(oi);
+          persist();
           draw();
+        });
+      });
+
+      stage.querySelectorAll('[data-qproj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (window.COG11.openProjector) {
+            window.COG11.openProjector(questions, Number(btn.dataset.qproj));
+          }
         });
       });
 
       stage.querySelector('#quiz-reset').addEventListener('click', () => {
         questions.forEach((q) => delete appState.quizAnswers[q.id]);
+        persist();
         draw();
       });
 
       stage.querySelector('#quiz-print-pdf').addEventListener('click', () => {
-        window.COG11.openPrintWithPreset('p-u' + unit.number);
+        const pid = appState.quizTestNo === 'all' ? 'p-u' + unit.number : `p-u${unit.number}-t${appState.quizTestNo}`;
+        window.COG11.openPrintWithPreset(pid);
       });
     }
     draw();
@@ -855,6 +1096,7 @@
     else if (appState.view === 'unit') renderUnit(main);
     else if (appState.view === 'labs-hub') renderLabsHub(main);
     else if (appState.view === 'exams-hub') window.COG11.renderPrintCenter(main);
+    else if (appState.view === 'mock-exams' && window.COG11.renderMockExams) window.COG11.renderMockExams(main);
     else if (appState.view === 'glossary') renderGlossary(main);
     else if (appState.view === 'book') window.COG11.renderBook(main, appState);
 
@@ -869,11 +1111,26 @@
   };
 
   window.COG11.rerender = function () { renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  window.COG11.openUnitTab = function (num, tab) {
+  window.COG11.openUnitTab = function (num, tab, topicIndex) {
     const u = (window.COG11.UNITS || []).find((x) => x.number === num);
     if (!u) return;
-    appState.view = 'unit'; appState.unitId = u.id; appState.unitTab = tab === 'quiz' ? 'quiz' : 'lesson'; appState.topicIndex = 0;
-    renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    const rawIdx = Math.max(0, Math.min(u.topics.length - 1, Number(topicIndex) || 0));
+    const targetTopic = u.topics[rawIdx];
+    if (targetTopic && !targetTopic.in2Hour && appState.track === 2) {
+      appState.track = 4;
+      applyDisplayModes();
+      persist();
+    }
+    const visibleTopics = u.topics.filter((t) => appState.track === 4 || t.in2Hour);
+    const visIdx = targetTopic ? Math.max(0, visibleTopics.findIndex((t) => t.id === targetTopic.id)) : 0;
+
+    appState.view = 'unit';
+    appState.unitId = u.id;
+    appState.unitTab = tab === 'quiz' ? 'quiz' : tab === 'activities' ? 'activities' : tab === 'lab' ? 'lab' : 'lesson';
+    appState.topicIndex = visIdx;
+    closeMobileSidebar();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   function boot() {

@@ -15,7 +15,7 @@
   4. **Beşerî Sistemler ve Süreçler** — Yerleşmelerin Mekânsal Organizasyonları & Etki Alanları
   5. **Ekonomik Faaliyetler ve Etkileri** — Gıda Güvencesi, Sürdürülebilir Tarım (Tarım 4.0), Stratejik-Kritik Madenler (Bor, NTE), Enerji Koridoru, Sanayileşme
   6. **Afetler ve Sürdürülebilir Çevre** — 9 Gezegen Sınırı, İklim Değişikliği (Azaltım/Uyum), Türkiye'de Suyun Sürdürülebilir Kullanımı
-  7. **Bölgeler, Ülkeler ve Küresel Bağlantılar** — Türkiye'nin Kültürel Hinterlandı (TİKA, TÜRKSOY, YEE, YTB) & Örnek Ülkeler (Hollanda, Almanya–Japonya, Avustralya, Norveç–Suudi Arabistan)
+  7. **Bölgeler, Ülkeler ve Küresel Bağlantılar** — Türkiye'nin Kültürel Hinterlandı (TİKA, TÜRKSOY, YEE, YTB) & Örnek Ülkeler (Hollanda, Almanya–Mısır, Avustralya, Rusya–Suudi Arabistan)
 - **2 Saatlik (72 saat) ve 4 Saatlik (144 saat) Ders Filtresi:** Tek tıkla haftalık ders saatine göre kapsamı ayarlar.
 - **7 Özel Etkileşimli Laboratuvar & Harita Stüdyosu:**
   - Canlı Web CBS Stüdyosu (katman aç/kapa, öz nitelik tablosu sorgulama, haritaya özel nokta ekleme)
@@ -23,15 +23,17 @@
   - Mekânsal Desen & Etki Alanı Çözümleyicisi
   - Stratejik Madenler, Enerji Koridoru & Sanayi Kuruluş Yeri Simülatörü
   - 9 Gezegen Sınırı Radar Grafiği & Canlı Su Ayak İzi Hesaplayıcısı
-  - Türkiye Kültürel Hinterlandı & Örnek Ülkeler Karşılaştırma Atlası
+  - Türkiye Kültürel Hinterlandı & Örnek Ülkeler Karşılaştırma Atlası (Hollanda, Almanya–Mısır, Avustralya, Rusya–Suudi Arabistan)
 - **MEB Pardus Akıllı Tahta (ETAP) Tam Uyumluluğu:**
   - **Sıfır bağımlılık, %100 çevrimdışı çalışma** (internet veya kurulum gerekmeden doğrudan `index.html` açılır)
   - **Tahta Modu:** Büyük yazı boyutu (`A+` / `A-`), geniş dokunmatik düğmeler, tam ekran (`F11`) ve koyu projeksiyon teması
   - **Tahta Kalemi & Fosforlu Vurgulayıcı:** Harita, konu anlatımı ve sorular üzerinde parmak veya kalemle doğrudan çizim yapma
-- **Öğretmen A4 Tarama Testi & MEB OYSS Yazılı Merkezi (PDF Çıktı):**
-  - 70 Çoktan Seçmeli + 21 Açık Uçlu (toplam 91) özgün soru, 12 hazır sınav/tarama paketi
+- **Öğretmen A4 Tarama Testi, MEB Yazılı Senaryoları & Ödevlendirme Merkezi (PDF Çıktı):**
+  - **420 Çoktan Seçmeli** (her ünitede **3 × 20 = 60 soru**) + **61 Açık Uçlu** (her konuda en az 3 soru, rubrikli) = **481 soru**
+  - **8 MEB Yazılı Senaryosu** (1. ve 2. Dönem, Senaryo 1–4 — Konu-Soru Dağılım Tablosu & rubrikli, tam 100 puan)
+  - **3 Süreli Genel Deneme Sınavı** (25, 25 ve 30 soru — ünite/kazanım başarı yüzdesi & Eksik Kazanım Raporu)
+  - **19 Konu Sonu Yazdırılabilir Ödevlendirme Kâğıdı** (Karma 20 soru / 20 test / Klasik + D/Y + Araştırma)
   - Tüm çıktılarda **T.C. Millî Eğitim Bakanlığı — Habibullah Üstün Kız Anadolu İmam Hatip Lisesi — Salih GÖKMEN** resmî başlığı
-  - 2 sütunlu A4 baskı düzeni, mini optik cevap formu, öğrenci nüshası / ayrı sayfa öğretmen cevap anahtarı
 
 ---
 
@@ -57,8 +59,11 @@ npm start
 # http://localhost:8080 adresinde açılır
 ```
 
-## v2 Yenilikleri
+## v2–v3 Yenilikleri
 - **Köşeden çekerek büyütme:** her kartın sağ alt köşesindeki ⤢ tutamacı; sürükle ya da dokun → tam ekran sunum. Küçült / koyu arka plan / ESC ile geri dön.
-- **Pekiştirme Soruları + Tahtaya Yansıt:** her konu bölümünün altında; dev puntolu projektör modu, ipucu, cevap göster/gizle, tahta kalemi.
-- **Kitap modülü:** İstiklâl Marşı, Gençliğe Hitabe, gerçek sayfa numaralı İçindekiler (sayfaya git), Kitabın Tanıtımı, kitap sonu haritaları.
+- **Pekiştirme Soruları + Tahtaya Yansıt:** her konu bölümünün ve test sorusunun altında; dev puntolu projektör modu, ipucu, cevap göster/gizle, tahta kalemi.
+- **Kitap modülü:** İstiklâl Marşı, alt başlığa kadar doğru giden gerçek sayfa numaralı İçindekiler (`s. 100 → 4.2`, `s. 240 → 7.3`), Kitabın Tanıtımı, kitap sonu haritaları.
+- **Konu Sonu Ödevlendirme Kâğıtları:** 19 konunun tamamında seçilebilir biçimde (20 soruluk karma / 20 soruluk test / klasik + araştırma) A4 PDF çıktı ve öğretmen cevap anahtarı.
+- **420 Test + 61 Açık Uçlu + 8 MEB Senaryosu + 3 Süreli Deneme:** tüm sonuçlar, çalışma yaprağı cevapları ve kontrol listeleri cihazda `localStorage` ile kalıcı saklanır.
 - Mobil alt gezinme çubuğu, masaüstünde Hızlı Sözlük paneli, tahta modunda "Öğretmen Cevapları" anahtarı.
+- *Not: Ders kitabı PDF’sine Drive erişim izni sağlanamadığından içerikler MEB programına uygun, özgün anlatımla hazırlanmıştır; birebir ders kitabı metni değildir.*

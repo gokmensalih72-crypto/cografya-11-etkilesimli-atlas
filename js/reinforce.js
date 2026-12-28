@@ -52,8 +52,11 @@
     }
     const tf = (unit.activities && unit.activities.trueFalse) || [];
     if (tf.length) qs.push(tfQ(tf[secIdx % tf.length], `${topic.id}-s${secIdx}-tf`));
-    const mcqs = (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === unit.id && q.outcome === topic.code);
-    if (mcqs.length) { const q = mcqs[secIdx % mcqs.length]; qs.push({ id: q.id + '-r', type: 'mcq', stem: q.stem, options: q.options, correct: q.correct, explanation: q.explanation }); }
+    const mcqs = (window.COG11.MCQ_BANK || []).filter((q) => q.topicId === topic.id);
+    if (mcqs.length) {
+      const q = mcqs[secIdx % mcqs.length];
+      qs.push({ id: q.id + '-r-' + secIdx, type: 'mcq', stem: q.stem, options: q.options, correct: q.correct, explanation: q.explanation });
+    }
     return qs;
   }
 
@@ -61,7 +64,7 @@
     const qs = [];
     const tf = (unit.activities && unit.activities.trueFalse) || [];
     tf.forEach((t, i) => qs.push(tfQ(t, `${topic.id}-t${i}`)));
-    (window.COG11.MCQ_BANK || []).filter((q) => q.unitId === unit.id && q.outcome === topic.code).forEach((q) => qs.push({ id: q.id + '-t', type: 'mcq', stem: q.stem, options: q.options, correct: q.correct, explanation: q.explanation }));
+    (window.COG11.MCQ_BANK || []).filter((q) => q.topicId === topic.id).slice(0, 12).forEach((q) => qs.push({ id: q.id + '-t', type: 'mcq', stem: q.stem, options: q.options, correct: q.correct, explanation: q.explanation }));
     return qs;
   }
 

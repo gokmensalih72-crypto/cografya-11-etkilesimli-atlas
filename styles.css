@@ -2141,3 +2141,98 @@ body.spotlight-open { overflow: hidden; }
 }
 @media (min-width: 1440px) { body.smartboard-mode .main-content { padding-right: 260px; } }
 @media print { .zoom-handle, .reinforce-box, .bottom-nav, .quick-gloss, .spotlight-overlay, .q-projector { display: none !important; } }
+
+/* ==================== v3: Ödevlendirme, Çalışma Yaprağı, Grid, 3×20 Test, MEB Senaryo, Deneme ==================== */
+.homework-card {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 2px solid var(--teal);
+  border-radius: 14px;
+  padding: 18px;
+  position: relative;
+}
+.homework-card h3 { margin: 6px 0; font-family: var(--font-serif); font-size: 1.18rem; }
+.homework-card p { margin: 0 0 12px; color: var(--ink-secondary); font-size: 0.9rem; }
+.hw-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end; margin-bottom: 12px; }
+.hw-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 700; color: var(--ink-secondary); }
+.hw-field select, .hw-field input {
+  padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--ink); font: inherit; font-weight: 500; min-height: 44px;
+}
+.hw-check { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; min-height: 44px; cursor: pointer; }
+.hw-mini-task { background: var(--ochre-soft); border-left: 4px solid var(--ochre); padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 10px; }
+.hw-summary-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.hw-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.hw-print-sec-title { font-weight: 800; font-size: 9.5pt; margin: 10px 0 6px; padding-bottom: 3px; border-bottom: 1pt solid #222; }
+.hw-tf-table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-bottom: 10px; }
+.hw-tf-table th, .hw-tf-table td { border: 0.6pt solid #555; padding: 4px 6px; }
+.hw-tf-table th { background: #efefef; }
+.hw-task-box { margin-top: 10px; border: 0.8pt solid #333; padding: 7px 9px; font-size: 8.8pt; break-inside: avoid; }
+
+/* Yapılandırılmış Grid */
+.grid-9 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.grid-9-cell { background: var(--surface-alt); border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.grid-9-cell strong { color: var(--terracotta); font-size: 1rem; }
+.grid-9-cell span { font-size: 0.86rem; font-weight: 600; }
+.grid-q-row { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.grid-num-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.grid-num-btn { min-width: 44px; min-height: 44px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font-weight: 800; cursor: pointer; }
+.grid-num-btn.sel { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+.grid-num-btn.ok { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.grid-num-btn.miss { background: var(--ochre-soft); border-color: var(--ochre); color: var(--ink); }
+.grid-num-btn.bad { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+/* Dijital Çalışma Yaprağı & Kontrol Listesi */
+.ws-field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.88rem; }
+.ws-field textarea {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface-alt); color: var(--ink); font: inherit; font-weight: 400; resize: vertical;
+}
+.checklist-list { display: grid; gap: 8px; margin-top: 8px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border); cursor: pointer; min-height: 44px; }
+.checklist-item input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+/* Ünite Testi Sekmeleri */
+.quiz-test-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+/* Baskı Merkezi Kategori Sekmeleri & Senaryo Tablosu */
+.preset-cat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 20px; }
+.preset-cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.scenario-dist-wrap { margin: 8px 0 12px; break-inside: avoid; }
+.scenario-dist-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.scenario-dist-table th, .scenario-dist-table td { border: 0.7pt solid #444; padding: 4px 6px; }
+.scenario-dist-table th { background: #efefef; }
+
+/* Süreli Genel Deneme Sınavları */
+.mock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.mock-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.mock-card h3 { margin: 0; font-family: var(--font-serif); font-size: 1.15rem; }
+.mock-card p { margin: 0; color: var(--ink-secondary); font-size: 0.9rem; }
+.mock-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mock-prev-meta { background: var(--surface-alt); padding: 8px 10px; border-radius: 8px; font-size: 0.84rem; color: var(--ink-secondary); }
+.mock-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+
+.mock-shell { display: grid; gap: 14px; }
+.mock-topbar {
+  position: sticky; top: 64px; z-index: 30; background: var(--surface); border: 1.5px solid var(--teal); border-radius: 12px;
+  padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.mock-timer { font-size: 1.25rem; font-weight: 800; color: var(--teal-dark); background: var(--teal-soft); padding: 6px 14px; border-radius: 10px; }
+.mock-timer.low-time { background: var(--crimson-soft); color: var(--crimson); }
+.mock-palette { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.palette-btn { min-width: 40px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--ink); font-weight: 700; cursor: pointer; }
+.palette-btn.answered { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+.palette-btn.flagged { border: 2px solid var(--terracotta); }
+.palette-btn.current { background: var(--teal); color: #fff; }
+.quiz-opt.selected-mock { background: var(--teal-soft); border-color: var(--teal); font-weight: 700; }
+
+.outcome-report-table tr.weak-row { background: var(--crimson-soft); }
+.weak-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--crimson); color: #fff; }
+.ok-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--emerald); color: #fff; }
+
+@media (max-width: 767px) {
+  .grid-9 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mock-topbar { top: 58px; }
+}
+@media print {
+  .hw-actions, .hw-controls, .preset-cat-box, .quiz-test-tabs, .mock-topbar, .mock-palette { display: none !important; }
+}
