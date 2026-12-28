@@ -56,3 +56,9 @@
 npm start
 # http://localhost:8080 adresinde açılır
 ```
+
+## v2 Yenilikleri
+- **Köşeden çekerek büyütme:** her kartın sağ alt köşesindeki ⤢ tutamacı; sürükle ya da dokun → tam ekran sunum. Küçült / koyu arka plan / ESC ile geri dön.
+- **Pekiştirme Soruları + Tahtaya Yansıt:** her konu bölümünün altında; dev puntolu projektör modu, ipucu, cevap göster/gizle, tahta kalemi.
+- **Kitap modülü:** İstiklâl Marşı, Gençliğe Hitabe, gerçek sayfa numaralı İçindekiler (sayfaya git), Kitabın Tanıtımı, kitap sonu haritaları.
+- Mobil alt gezinme çubuğu, masaüstünde Hızlı Sözlük paneli, tahta modunda "Öğretmen Cevapları" anahtarı.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cografya-11-atlas-v1';
+const CACHE_NAME = 'cografya-11-atlas-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,9 @@ const ASSETS = [
   './js/labs.js',
   './js/print-center.js',
   './js/whiteboard.js',
+  './js/book.js',
+  './js/zoom.js',
+  './js/reinforce.js',
   './js/app.js',
   './icons/icon-192.png',
   './icons/icon-512.png',

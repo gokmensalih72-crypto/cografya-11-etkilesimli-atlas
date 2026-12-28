@@ -282,6 +282,7 @@
             <span class="meta-pill">2 Saatlik: ${unit.hours2} Ders Saati</span>
             <span class="meta-pill">${unit.skills[0]}</span>
           </div>
+          <button type="button" class="btn btn-sm toc-badge" id="btn-back-toc" title="İçindekiler sayfasına dön">📑 İçindekiler</button>
           <button type="button" class="btn btn-sm btn-primary" id="unit-quick-print">
             <span data-icon="printer"></span> ${unit.number}. Ünite Tarama Testi (A4 PDF)
           </button>
@@ -306,6 +307,8 @@
       <div id="unit-tab-stage"></div>
     `;
 
+    main.querySelector('#btn-back-toc').addEventListener('click', () => { appState.bookTab = 'toc'; window.COG11.navigate('book'); });
+    if (window.COG11.markPage) { const mp = { 1: 14, 2: 30, 3: 52, 4: 82, 5: 110, 6: 176, 7: 226 }; window.COG11.markPage(mp[unit.number]); }
     main.querySelector('#unit-quick-print').addEventListener('click', () => {
       window.COG11.openPrintWithPreset('p-u' + unit.number);
     });
@@ -350,7 +353,7 @@
           : ''
       }
 
-      <article class="lesson-article">
+      <article class="lesson-article" data-unit-id="${unit.id}" data-topic-id="${topic.id}">
         <div class="lesson-header">
           <div>
             <span class="lesson-code">${topic.code} · Ders Kitabı ${topic.pages} ${topic.in2Hour ? '· 2 ve 4 Saatlik Program' : '· 4 Saatlik Program'}</span>
@@ -853,6 +856,7 @@
     else if (appState.view === 'labs-hub') renderLabsHub(main);
     else if (appState.view === 'exams-hub') window.COG11.renderPrintCenter(main);
     else if (appState.view === 'glossary') renderGlossary(main);
+    else if (appState.view === 'book') window.COG11.renderBook(main, appState);
 
     window.COG11.hydrateIcons(document);
   }
@@ -862,6 +866,14 @@
     closeMobileSidebar();
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.COG11.rerender = function () { renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.COG11.openUnitTab = function (num, tab) {
+    const u = (window.COG11.UNITS || []).find((x) => x.number === num);
+    if (!u) return;
+    appState.view = 'unit'; appState.unitId = u.id; appState.unitTab = tab === 'quiz' ? 'quiz' : 'lesson'; appState.topicIndex = 0;
+    renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   function boot() {
