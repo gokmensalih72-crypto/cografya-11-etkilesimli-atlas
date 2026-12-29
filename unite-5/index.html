@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>11. Sınıf Coğrafya — 5. Ünite: Ekonomik Faaliyetler ve Etkileri</title>
+  <meta
+    name="description"
+    content="MEB 11. Sınıf Coğrafya 5. Ünite (Ekonomik Faaliyetler ve Etkileri, s. 110–175) etkileşimli ders, harita, grafik, etkinlik, Altı Şapka, stratejik-kritik madenler, enerji kaynakları, sanayileşme ve ölçme-değerlendirme uygulaması."
+  />
+  <meta name="theme-color" content="#0f4c5c" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Kurumsal Üst Bilgi (Header) -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button
+          id="btn-menu-toggle"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Menüyü aç veya kapat"
+          aria-expanded="false"
+          title="Bölümler Menüsü"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <button
+          id="btn-back-top"
+          class="back-pill hidden"
+          type="button"
+          title="Bir önceki ekrana dön"
+          aria-label="Geri dön"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Geri</span>
+        </button>
+
+        <div class="brand-cluster">
+          <button id="btn-home-brand" class="brand-btn" type="button" title="5. Ünite Ana Sayfası">
+            <span class="brand-mark" aria-hidden="true">5</span>
+            <span class="brand-titles">
+              <strong id="header-school-name">Habibullah Üstün Kız AİHL</strong>
+              <small id="header-teacher-name">Coğrafya Öğretmeni - Salih Gökmen</small>
+            </span>
+          </button>
+          <button
+            id="btn-edit-header"
+            class="icon-btn subtle"
+            type="button"
+            title="Okul ve öğretmen bilgilerini düzenle"
+            aria-label="Okul ve öğretmen bilgilerini düzenle"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap" role="search">
+          <svg class="search-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            id="global-search"
+            type="search"
+            placeholder="Ünitede ara (Bor, Harita 5.18, Altı Şapka, NTE, TANAP, GAOSB...)"
+            autocomplete="off"
+            aria-label="5. Ünite içinde arama yap"
+          />
+          <button id="btn-search-clear" class="search-clear hidden" type="button" aria-label="Aramayı temizle">×</button>
+          <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Arama sonuçları"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="font-scaler" role="group" aria-label="Yazı boyutu ayarı">
+          <button id="btn-font-dec" class="scaler-btn" type="button" title="Yazıyı küçült" aria-label="Yazıyı küçült">A−</button>
+          <button id="btn-font-inc" class="scaler-btn" type="button" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
+        </div>
+
+        <button id="btn-smartboard" class="tool-btn" type="button" title="Akıllı Tahta Modu (Büyük punto ve geniş dokunmatik alanlar)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="hide-md">Tahta Modu</span>
+        </button>
+
+        <button id="btn-theme" class="icon-btn" type="button" title="Aydınlık / Koyu Projeksiyon Teması" aria-label="Tema değiştir">
+          <svg id="icon-theme" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button id="btn-app-fullscreen" class="icon-btn hide-xs" type="button" title="Tüm Uygulamayı Tam Ekran Yap" aria-label="Tam ekran">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana Çalışma Alanı -->
+    <div class="workspace">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+      <!-- Sol Yan Menü (Mobilde Çekmece) -->
+      <aside id="sidebar" class="sidebar" aria-label="5. Ünite Bölümleri">
+        <div class="sidebar-head">
+          <div class="sidebar-unit-badge">11. SINIF COĞRAFYA · s. 110–175</div>
+          <div class="sidebar-unit-title">5. Ünite: Ekonomik Faaliyetler ve Etkileri</div>
+          <button id="btn-sidebar-close" class="icon-btn mobile-only sidebar-close-btn" type="button" aria-label="Menüyü kapat">×</button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+          <div class="nav-group-label">GENEL GİRİŞ</div>
+          <button type="button" class="nav-link active" data-route="overview">
+            <span class="nav-num">0</span>
+            <span class="nav-text">Ünite Kapağı, Kavramlar &amp; Başlarken</span>
+            <span class="nav-pg">110–113</span>
+          </button>
+
+          <div class="nav-group-label">ANA ÜNİTE BÖLÜMLERİ</div>
+          <button type="button" class="nav-link" data-route="sec51">
+            <span class="nav-num">5.1</span>
+            <span class="nav-text">Tarımsal Faaliyetler, Gıda Güvencesi &amp; Türkiye Tarımı</span>
+            <span class="nav-pg">114–133</span>
+          </button>
+          <button type="button" class="nav-link" data-route="sec52">
+            <span class="nav-num">5.2</span>
+            <span class="nav-text">Tarım Uygulamalarında Sürdürülebilirlik &amp; Altı Şapka</span>
+            <span class="nav-pg">122–137</span>
+          </button>
+          <button type="button" class="nav-link" data-route="sec53">
+            <span class="nav-num">5.3</span>
+            <span class="nav-text">Stratejik ve Kritik Madenler &amp; NTE</span>
+            <span class="nav-pg">138–147</span>
+          </button>
+          <button type="button" class="nav-link" data-route="sec54">
+            <span class="nav-num">5.4</span>
+            <span class="nav-text">Enerji Kaynakları &amp; Enerji Koridoru</span>
+            <span class="nav-pg">147–155</span>
+          </button>
+          <button type="button" class="nav-link" data-route="sec55">
+            <span class="nav-num">5.5</span>
+            <span class="nav-text">Sanayileşmenin Mekânsal Etkileri &amp; Performans</span>
+            <span class="nav-pg">156–165</span>
+          </button>
+
+          <div class="nav-group-label">ÖLÇME, TEST VE PEKİŞTİRME</div>
+          <button type="button" class="nav-link" data-route="eval">
+            <span class="nav-num">ÖD</span>
+            <span class="nav-text">Ünite Ölçme ve Değerlendirme (33 Soru)</span>
+            <span class="nav-pg">166–175</span>
+          </button>
+          <button type="button" class="nav-link" data-route="tests">
+            <span class="nav-num">T</span>
+            <span class="nav-text">Konu Tarama Testleri (50 Soru)</span>
+            <span class="nav-pg">5 Test</span>
+          </button>
+          <button type="button" class="nav-link" data-route="reinforce">
+            <span class="nav-num">P</span>
+            <span class="nav-text">Konu Pekiştirme &amp; Hap Bilgiler</span>
+            <span class="nav-pg">Hızlı</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="ux-hint">
+            <strong>Sunum İpucu:</strong> Her kartı, haritayı veya grafiği <em>tıklayarak ya da tutup çekerek</em> büyütebilir; sağ üstteki <strong>⛶</strong> ile tam ekran açabilirsiniz.
+          </div>
+          <a href="../index.html" class="atlas-return-link" title="7 Ünitelik Ana Coğrafya Atlasına Dön">← Tüm 11. Sınıf Atlasına Dön</a>
+        </div>
+      </aside>
+
+      <!-- Ana İçerik Akışı -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Dinamik Gezinme & Geri Çubuğu -->
+        <div id="context-bar" class="context-bar">
+          <div class="context-left">
+            <button id="btn-back-inline" class="btn-back-inline" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Geri</span>
+            </button>
+            <nav id="breadcrumb" class="breadcrumb" aria-label="Sayfa yolu"></nav>
+          </div>
+          <div class="context-right">
+            <button id="btn-toggle-all-answers" class="btn-ghost-sm" type="button" title="Bu sayfadaki tüm gizli cevapları aç veya gizle">
+              Tüm Cevapları Göster
+            </button>
+          </div>
+        </div>
+
+        <!-- Alt Sekme Şeridi (Bölüm içi hızlı geçiş) -->
+        <div id="subtabs-bar" class="subtabs-bar hidden" role="tablist" aria-label="Alt bölüm sekmeleri"></div>
+
+        <!-- Sayfa İçeriği -->
+        <div id="view-root" class="view-root"></div>
+
+        <!-- Alt Bölüm Geçiş Çubuğu -->
+        <footer id="section-pager" class="section-pager"></footer>
+      </main>
+    </div>
+
+    <!-- Mobil Alt Hızlı Gezinme -->
+    <nav class="mobile-bottom-nav" aria-label="Hızlı mobil gezinme">
+      <button type="button" class="mb-btn" id="mb-back" aria-label="Geri">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Geri</span>
+      </button>
+      <button type="button" class="mb-btn" data-route="overview">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Giriş</span>
+      </button>
+      <button type="button" class="mb-btn" id="mb-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Bölümler</span>
+      </button>
+      <button type="button" class="mb-btn" data-route="eval">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>33 Soru</span>
+      </button>
+      <button type="button" class="mb-btn" data-route="tests">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Testler</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Büyütme & Tam Ekran Sunum Modalı (Zoom & Lightbox) -->
+  <div id="zoom-modal" class="zoom-modal hidden" role="dialog" aria-modal="true" aria-label="Büyütülmüş içerik sunumu">
+    <div class="zoom-toolbar">
+      <div class="zoom-title-wrap">
+        <span id="zoom-mode-badge" class="zoom-mode-badge">BÜYÜTÜLMÜŞ GÖRÜNÜM</span>
+        <strong id="zoom-title">İçerik Başlığı</strong>
+      </div>
+      <div class="zoom-actions">
+        <button id="zoom-out-btn" class="zoom-ctrl-btn" type="button" title="Uzaklaştır" aria-label="Uzaklaştır">−</button>
+        <span id="zoom-scale-label" class="zoom-scale-label">100%</span>
+        <button id="zoom-in-btn" class="zoom-ctrl-btn" type="button" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
+        <button id="zoom-reset-btn" class="zoom-ctrl-btn" type="button" title="Sıfırla">Sıfırla</button>
+        <button id="zoom-fs-btn" class="zoom-ctrl-btn" type="button" title="Gerçek Tam Ekran Aç/Kapat">⛶ Tam Ekran</button>
+        <button id="zoom-close-btn" class="zoom-close-btn" type="button" title="Kapat (ESC veya boş alana dokunun)" aria-label="Büyütülmüş görünümü kapat">×</button>
+      </div>
+    </div>
+    <div id="zoom-stage" class="zoom-stage" title="Çıkmak için boş alana dokunun">
+      <div id="zoom-canvas" class="zoom-canvas"></div>
+    </div>
+    <div class="zoom-footer-hint">
+      Çıkmak için <strong>boş alana tek dokunun</strong>, sağ üstteki <strong>×</strong> düğmesine basın veya <strong>ESC</strong> tuşunu kullanın.
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık Düzenleme Modalı -->
+  <div id="settings-modal" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="settings-title">Kurumsal Başlık Ayarları</h2>
+        <button id="btn-settings-close" class="dialog-close" type="button" aria-label="Kapat">×</button>
+      </div>
+      <form id="settings-form" class="dialog-body">
+        <div class="field-group">
+          <label for="input-school-name">Okul Adı</label>
+          <input id="input-school-name" type="text" required maxlength="120" placeholder="Habibullah Üstün Kız AİHL" />
+        </div>
+        <div class="field-group">
+          <label for="input-teacher-name">Ders / Öğretmen</label>
+          <input id="input-teacher-name" type="text" required maxlength="120" placeholder="Coğrafya Öğretmeni - Salih Gökmen" />
+        </div>
+        <p class="field-help">Değişiklikler anında üst bilgiye yansıtılır ve bu cihazda kalıcı olarak (<code>localStorage</code>) saklanır.</p>
+        <div class="dialog-actions">
+          <button id="btn-settings-reset" class="btn-secondary" type="button">Varsayılana Dön</button>
+          <button type="submit" class="btn-primary">Kaydet ve Uygula</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sürükleyerek Büyütme (Drag-to-Zoom) Görsel Geri Bildirim İpucu -->
+  <div id="drag-zoom-indicator" class="drag-zoom-indicator hidden" aria-hidden="true">
+    <span class="dzi-icon">⤢</span>
+    <span class="dzi-text">Büyütmek için bırakın</span>
+  </div>
+
+  <!-- Veri Modülleri (100% Çevrimdışı, Sıfır Bağımlılık) -->
+  <script src="./js/data-overview.js"></script>
+  <script src="./js/data-sec51.js"></script>
+  <script src="./js/data-sec52.js"></script>
+  <script src="./js/data-sec53.js"></script>
+  <script src="./js/data-sec54.js"></script>
+  <script src="./js/data-sec55.js"></script>
+  <script src="./js/data-eval.js"></script>
+  <script src="./js/data-quizzes.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

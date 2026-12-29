@@ -46,7 +46,15 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(resolvedPath, (err, stats) => {
-    const filePath = !err && stats.isFile() ? resolvedPath : path.join(ROOT_DIR, 'index.html');
+    let filePath = path.join(ROOT_DIR, 'index.html');
+    if (!err && stats.isFile()) {
+      filePath = resolvedPath;
+    } else if (!err && stats.isDirectory()) {
+      const dirIndex = path.join(resolvedPath, 'index.html');
+      if (fs.existsSync(dirIndex)) {
+        filePath = dirIndex;
+      }
+    }
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
